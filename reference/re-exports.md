@@ -44,6 +44,9 @@ VizEnrichment(
   group_by_sep = "_",
   metric = "p.adjust",
   cutoff = NULL,
+  sig_metric = NULL,
+  order_by = NULL,
+  select = NULL,
   palette = "Spectral",
   xlab = NULL,
   ylab = NULL,
@@ -130,12 +133,11 @@ VizEnrichment(
 
 - top_term:
 
-  Integer. Number of top terms to display per group/facet combination,
-  ranked by the coloring metric: smallest values for p-value columns,
-  largest values otherwise. Default: `6` for all plot types except
-  `"enrichmap"` which defaults to `100`. Note that terms are not
-  filtered globally — the top terms are selected independently within
-  each combination of `split_by`, `group_by`, and `facet_by` levels.
+  Integer. Number of rows to keep per combination of `split_by`,
+  `group_by`, and `facet_by` levels, after ordering by `order_by`.
+  Default: `6` for all plot types except `"enrichmap"` which defaults to
+  `100`. Ignored with a warning when `select` is supplied. See the *Term
+  ordering and selection* section.
 
 - plot_type:
 
@@ -243,31 +245,29 @@ VizEnrichment(
 
 - metric:
 
-  Character. The column name in `data` to use for coloring terms, or two
-  column names separated by `":"` to use one column for coloring and
-  another for significance. `"p.adjust"` (default), `"pvalue"`, and
-  `"qvalue"` are transformed with \\-log\_{10}\\ so that more
-  significant terms have higher values; other columns are used as-is.
-  With `"zScore:p.adjust"`, cells are colored by `zScore` while `cutoff`
-  is applied to `p.adjust`. A single column is shorthand for
-  `"column:column"`. See the *Metric transformation* section.
+  Character. The column name in `data` to use for coloring terms.
+  `"p.adjust"` (default), `"pvalue"`, and `"qvalue"` are transformed
+  with \\-log\_{10}\\ so that more significant terms have higher values;
+  other columns are used as-is. Use `sig_metric` to mark by a different
+  significance column. The deprecated two-column form
+  `"color:significance"` (e.g. `"zScore:p.adjust"`) still works but
+  warns; use `metric = "zScore", sig_metric = "p.adjust"` instead. A
+  single column without `sig_metric` is shorthand for
+  `"column:p.adjust"` (the significance column is resolved as described
+  for `sig_metric`). See the *Metric transformation* section.
 
 - cutoff:
 
   Numeric. A significance threshold applied to the significance metric
-  (the column after `":"` in `metric`, or `metric` itself when no
-  modifier is given). Default: `NULL` (no marking). When `metric`
-  supplies a separate significance metric, a term failing the cutoff in
-  every group is dropped before `top_term` selection. A term that passes
-  in at least one group is kept in all of them, so its cells are not
-  left empty. Dot, lollipop, and comparison plots are the exception:
-  they show insignificant terms in gray, so nothing is dropped. The
-  behavior on the plot itself depends on `plot_type`:
+  (`sig_metric`). It **marks** cells and never changes which rows are
+  displayed; filtering is the job of `select`, `top_term`, and
+  `.term_rank`. Default: `NULL` (no marking). The mark depends on
+  `plot_type`:
 
   - `"bar"` — Adds a vertical dashed line at the transformed cutoff
     (e.g., \\-log\_{10}(0.05)\\). No line is drawn when the significance
     metric differs from the coloring metric, since it would sit on a
-    different scale; terms are still filtered.
+    different scale.
 
   - `"dot"`, `"lollipop"`, `"comparison"` — Terms that fail the cutoff
     are colored gray with the legend label from `fill_cutoff_name`,
@@ -278,12 +278,53 @@ VizEnrichment(
     `"<significance metric> < <cutoff>"` (legend title from
     `label_name`, default `"Significance"`).
 
-  - `"network"`, `"enrichmap"`, `"wordcloud"` — Nothing is marked on the
-    plot; terms are still filtered when a significance metric is given.
+  - `"network"`, `"enrichmap"`, `"wordcloud"` — Not supported: these
+    plots draw no cell to mark, so a non-`NULL` `cutoff` raises an
+    error.
 
-  Without a separate significance metric, this parameter only marks
-  terms — it does not filter them. Use `top_term` to control how many
-  terms are shown.
+  The displayed rows are identical to the same call with
+  `cutoff = NULL`: a term that fails the cutoff everywhere is still
+  plotted, just without a mark. Use `select` (e.g.,
+  `select = ".term_rank <= 10"`), `top_term`, or `order_by` to choose
+  which terms are shown.
+
+- sig_metric:
+
+  Character. The significance column used by `cutoff`. This is the
+  supported alternative to the deprecated `"color:significance"` form of
+  `metric`, and it wins when both are given. When `NULL`, a `":column"`
+  suffix on `metric` is used (with a deprecation warning); otherwise the
+  function picks the first of `p.adjust`, `Adjusted.P.value`, `qvalue`,
+  `pvalue` and `P.value` that the data has (falling back to the coloring
+  metric). It also provides the default `order_by`. This makes a single
+  metric behave like `"column:p.adjust"` for both clusterProfiler and
+  enrichR input. Default: `NULL`.
+
+- order_by:
+
+  Character. Comma-separated
+  [`dplyr::arrange()`](https://dplyr.tidyverse.org/reference/arrange.html)
+  expressions used to rank rows before selection. A bare p-value column
+  (`pvalue`, `p.adjust`, `qvalue`), enrichR's
+  `P.value`/`Adjusted.P.value`, or `Rank` is ordered ascending, any
+  other bare column descending; explicit expressions such as
+  `"desc(zScore)"` are used as-is. The fill metric (descending) and
+  `Description` (ascending) are appended as tie-breakers when not
+  already named. Default: `NULL`, which uses the detected significance
+  column (`sig_metric`).
+
+- select:
+
+  Character. A row-level predicate evaluated with
+  [`dplyr::filter()`](https://dplyr.tidyverse.org/reference/filter.html)
+  after ordering, per `split_by`/`group_by`/`facet_by` group. It may
+  reference any column plus `row_number()`, `n()`, `.row_number`,
+  `.n_rows`, and `.term_rank`. For example, `"row_number() <= 2"` keeps
+  two rows per group, `".row_number <= 2"` keeps two rows overall, and
+  `".term_rank <= 10"` keeps the 10 best terms with all of their rows.
+  Conditions are applied to the same rows, so a second condition does
+  not renumber after the first. When supplied, it replaces `top_term`.
+  Default: `NULL`.
 
 - palette:
 

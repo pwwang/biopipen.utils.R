@@ -17,7 +17,7 @@ enrichit::ParseGMT() - Parse GMT file
 
     <a class="navbar-brand me-2" href="../index.html">biopipen.utils</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -26,6 +26,7 @@ enrichit::ParseGMT() - Parse GMT file
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/pwwang/biopipen.utils.R/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
@@ -85,6 +86,9 @@ enrichit::ParseGMT() - Parse GMT file
 <span>  group_by_sep <span class="op">=</span> <span class="st">"_"</span>,</span>
 <span>  metric <span class="op">=</span> <span class="st">"p.adjust"</span>,</span>
 <span>  cutoff <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  sig_metric <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  order_by <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  select <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  palette <span class="op">=</span> <span class="st">"Spectral"</span>,</span>
 <span>  xlab <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  ylab <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -168,12 +172,12 @@ auto-detects the format based on column names.</p></dd>
 
 
 <dt id="arg-top-term">top_term<a class="anchor" aria-label="anchor" href="#arg-top-term"></a></dt>
-<dd><p>Integer. Number of top terms to display per group/facet
-combination, ranked by the coloring metric: smallest values for p-value
-columns, largest values otherwise. Default: <code>6</code> for all plot types
-except <code>"enrichmap"</code> which defaults to <code>100</code>. Note that terms are
-not filtered globally — the top terms are selected independently within each
-combination of <code>split_by</code>, <code>group_by</code>, and <code>facet_by</code> levels.</p></dd>
+<dd><p>Integer. Number of rows to keep per combination of
+<code>split_by</code>, <code>group_by</code>, and <code>facet_by</code> levels, after
+ordering by <code>order_by</code>. Default: <code>6</code> for all plot types except
+<code>"enrichmap"</code> which defaults to <code>100</code>. Ignored with a warning
+when <code>select</code> is supplied. See the <em>Term ordering and selection</em>
+section.</p></dd>
 
 
 <dt id="arg-plot-type">plot_type<a class="anchor" aria-label="anchor" href="#arg-plot-type"></a></dt>
@@ -279,29 +283,26 @@ Default: <code>"_"</code>.</p></dd>
 
 <dt id="arg-metric">metric<a class="anchor" aria-label="anchor" href="#arg-metric"></a></dt>
 <dd><p>Character. The column name in <code>data</code> to use for coloring
-terms, or two column names separated by <code>":"</code> to use one column for
-coloring and another for significance. <code>"p.adjust"</code> (default),
-<code>"pvalue"</code>, and <code>"qvalue"</code> are transformed with
-\(-log_{10}\) so that more significant terms have higher values; other
-columns are used as-is. With <code>"zScore:p.adjust"</code>, cells are colored by
-<code>zScore</code> while <code>cutoff</code> is applied to <code>p.adjust</code>. A single
-column is shorthand for <code>"column:column"</code>. See the
-<em>Metric transformation</em> section.</p></dd>
+terms. <code>"p.adjust"</code> (default), <code>"pvalue"</code>, and <code>"qvalue"</code>
+are transformed with \(-log_{10}\) so that more significant terms have
+higher values; other columns are used as-is. Use <code>sig_metric</code> to mark
+by a different significance column. The deprecated two-column form
+<code>"color:significance"</code> (e.g. <code>"zScore:p.adjust"</code>) still works but
+warns; use <code>metric = "zScore", sig_metric = "p.adjust"</code> instead. A
+single column without <code>sig_metric</code> is shorthand for
+<code>"column:p.adjust"</code> (the significance column is resolved as described
+for <code>sig_metric</code>). See the <em>Metric transformation</em> section.</p></dd>
 
 
 <dt id="arg-cutoff">cutoff<a class="anchor" aria-label="anchor" href="#arg-cutoff"></a></dt>
 <dd><p>Numeric. A significance threshold applied to the significance
-metric (the column after <code>":"</code> in <code>metric</code>, or <code>metric</code>
-itself when no modifier is given). Default: <code>NULL</code> (no marking).
-When <code>metric</code> supplies a separate significance metric, a term failing
-the cutoff in every group is dropped before <code>top_term</code> selection. A
-term that passes in at least one group is kept in all of them, so its
-cells are not left empty. Dot, lollipop, and comparison plots are the
-exception: they show insignificant terms in gray, so nothing is dropped.
-The behavior on the plot itself depends on <code>plot_type</code>:</p><ul><li><p><code>"bar"</code> — Adds a vertical dashed line at the transformed cutoff
+metric (<code>sig_metric</code>). It <strong>marks</strong> cells and never changes which
+rows are displayed; filtering is the job of <code>select</code>, <code>top_term</code>,
+and <code>.term_rank</code>. Default: <code>NULL</code> (no marking).
+The mark depends on <code>plot_type</code>:</p><ul><li><p><code>"bar"</code> — Adds a vertical dashed line at the transformed cutoff
 (e.g., \(-log_{10}(0.05)\)). No line is drawn when the significance
 metric differs from the coloring metric, since it would sit on a
-different scale; terms are still filtered.</p></li>
+different scale.</p></li>
 <li><p><code>"dot"</code>, <code>"lollipop"</code>, <code>"comparison"</code> — Terms that
 fail the cutoff are colored gray with the legend label from
 <code>fill_cutoff_name</code>, while fill color still follows the coloring
@@ -310,12 +311,52 @@ metric.</p></li>
 significance metric passes the cutoff, plus a legend entry labelled
 <code>"&lt;significance metric&gt; &lt; &lt;cutoff&gt;"</code> (legend title from
 <code>label_name</code>, default <code>"Significance"</code>).</p></li>
-<li><p><code>"network"</code>, <code>"enrichmap"</code>, <code>"wordcloud"</code> — Nothing
-is marked on the plot; terms are still filtered when a significance
-metric is given.</p></li>
-</ul><p>Without a separate significance metric, this parameter only marks terms —
-it does not filter them. Use
-<code>top_term</code> to control how many terms are shown.</p></dd>
+<li><p><code>"network"</code>, <code>"enrichmap"</code>, <code>"wordcloud"</code> — Not
+supported: these plots draw no cell to mark, so a non-<code>NULL</code>
+<code>cutoff</code> raises an error.</p></li>
+</ul><p>The displayed rows are identical to the same call with <code>cutoff = NULL</code>:
+a term that fails the cutoff everywhere is still plotted, just without a
+mark. Use <code>select</code> (e.g., <code>select = ".term_rank &lt;= 10"</code>),
+<code>top_term</code>, or <code>order_by</code> to choose which terms are shown.</p></dd>
+
+
+<dt id="arg-sig-metric">sig_metric<a class="anchor" aria-label="anchor" href="#arg-sig-metric"></a></dt>
+<dd><p>Character. The significance column used by <code>cutoff</code>.
+This is the supported alternative to the deprecated
+<code>"color:significance"</code> form of <code>metric</code>, and it wins when both
+are given. When <code>NULL</code>, a <code>":column"</code> suffix on <code>metric</code> is
+used (with a deprecation warning); otherwise the function picks the first
+of <code>p.adjust</code>, <code>Adjusted.P.value</code>, <code>qvalue</code>, <code>pvalue</code>
+and <code>P.value</code> that the data has (falling back to the coloring metric).
+It also provides the default <code>order_by</code>. This makes a single metric
+behave like <code>"column:p.adjust"</code> for both <span class="pkg">clusterProfiler</span> and
+<span class="pkg">enrichR</span> input. Default: <code>NULL</code>.</p></dd>
+
+
+<dt id="arg-order-by">order_by<a class="anchor" aria-label="anchor" href="#arg-order-by"></a></dt>
+<dd><p>Character. Comma-separated
+<code><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">dplyr::arrange()</a></code> expressions used to rank rows
+before selection. A bare p-value column (<code>pvalue</code>, <code>p.adjust</code>,
+<code>qvalue</code>), enrichR's <code>P.value</code>/<code>Adjusted.P.value</code>, or
+<code>Rank</code> is ordered ascending, any other bare column descending;
+explicit expressions such as <code>"desc(zScore)"</code> are used as-is. The fill
+metric (descending) and <code>Description</code> (ascending) are appended as
+tie-breakers when not already named. Default: <code>NULL</code>, which uses the
+detected significance column (<code>sig_metric</code>).</p></dd>
+
+
+<dt id="arg-select">select<a class="anchor" aria-label="anchor" href="#arg-select"></a></dt>
+<dd><p>Character. A row-level predicate evaluated with
+<code><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">dplyr::filter()</a></code> after ordering, per
+<code>split_by</code>/<code>group_by</code>/<code>facet_by</code> group. It may reference any
+column plus <code>row_number()</code>, <code>n()</code>, <code>.row_number</code>,
+<code>.n_rows</code>, and <code>.term_rank</code>. For example,
+<code>"row_number() &lt;= 2"</code> keeps two rows per group,
+<code>".row_number &lt;= 2"</code> keeps two rows overall, and
+<code>".term_rank &lt;= 10"</code> keeps the 10 best terms with all of their rows.
+Conditions are applied to the same rows, so a second condition does not
+renumber after the first. When supplied, it replaces <code>top_term</code>.
+Default: <code>NULL</code>.</p></dd>
 
 
 <dt id="arg-palette">palette<a class="anchor" aria-label="anchor" href="#arg-palette"></a></dt>

@@ -25,11 +25,12 @@ Run DESeq2 differential expression analysis
 
 - ident_1:
 
-  First identity to compare against
+  Numerator identity: a positive `log2FC` means the gene is expressed
+  higher in `ident_1` than in `ident_2`.
 
 - ident_2:
 
-  Second identity to compare against
+  Denominator identity.
 
 - paired_by:
 

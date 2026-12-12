@@ -32,12 +32,13 @@ RunDEGAnalysis(
 
 - ident_1:
 
-  First identity to compare against
+  Numerator identity: a positive `log2FC` means the gene is expressed
+  higher in `ident_1` than in `ident_2`.
 
 - ident_2:
 
-  Second identity to compare against If not specified, the rest of the
-  samples will be used as the second identity.
+  Denominator identity. If not specified, the rest of the samples will
+  be used as the second identity.
 
 - paired_by:
 
@@ -87,3 +88,13 @@ A data frame with differential expression results. With attributes:
 - `ident_1`: The first identity used for comparison.
 
 - `ident_2`: The second identity used for comparison.
+
+## Details
+
+`ident_1` is the **numerator** of the reported fold change: a positive
+`log2FC` means the gene is expressed higher in `ident_1` than in
+`ident_2`, matching the convention of
+[`Seurat::FindMarkers()`](https://satijalab.org/seurat/reference/FindMarkers.html)
+and of `MarkersFinder`. Versions up to 0.5.3 ordered the factor levels
+the other way round and therefore reported `ident_2 / ident_1`,
+inverting the sign; see NEWS.md.
