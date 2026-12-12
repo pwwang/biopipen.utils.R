@@ -57,13 +57,20 @@ jobs:
         with:
           cache-version: 1
           dependencies: '"hard"'
+          # Pin RcppEigen for celda: celda 1.26.0's src/DecontX.cpp still uses
+          # Eigen::MappedSparseMatrix, which RcppEigen 0.5.x (Eigen 5) removed, so celda no longer
+          # compiles against the CRAN latest served by the RSPM binary repo above. 0.3.4.0.2 is the
+          # last release that still has it, and the CRAN snapshot pinned in setup-r serves it.
+          # The ref must be the bare `pkg@version` form: `any::pkg@version` drops the version and
+          # resolves the newest. Drop this pin once celda ships the MappedSparseMatrix fix.
           extra-packages: |
             any::remotes, any::devtools, any::pkgdown, any::testthat, any::gglogger, any::ComplexHeatmap,
             any::qs2, any::edgeR, any::fgsea, any::scDblFinder, any::GSVA, any::UCell, any::destiny, any::AUCell,
             any::BiocParallel, any::celda, any::mygene, any::scmap, any::singscore, any::CHETAH,
             any::plotthis, any::scplotter, any::enrichR, github::immunogenomics/presto,
             github::mojaveazure/seurat-disk, github::satijalab/seurat-data, github::sgsokol/Deriv@v4.2.0,
-            github::satijalab/azimuth, any::plotly, any::htmlwidgets, github::stuart-lab/signac@1.16.0
+            github::satijalab/azimuth, any::plotly, any::htmlwidgets, github::stuart-lab/signac@1.16.0,
+            RcppEigen@0.3.4.0.2
         env:
           # R's internal tar() function (used by R CMD INSTALL --build to create binary packages) has a known bug since January 2023: for symlink entries, it writes the target file's size in the tar header instead of 0. Per the POSIX tar spec, symlinks (typeflag '2') must have size = 0.
           # For Rhtslib, the build creates symlinks like libhts.so.2 → libhts.so. The target libhts.so is ~1,077,496 bytes. R's internal tar writes that size in the symlink's header — but correctly writes no data blocks after the header.

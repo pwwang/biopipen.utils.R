@@ -41,6 +41,9 @@ VizEnrichment(
   group_by_sep = "_",
   metric = "p.adjust",
   cutoff = NULL,
+  sig_metric = NULL,
+  order_by = NULL,
+  select = NULL,
   palette = "Spectral",
   xlab = NULL,
   ylab = NULL,
@@ -99,12 +102,12 @@ They will be swapped only if:
 processed through \code{plotthis::prepare_enrichr_result()}. The function
 auto-detects the format based on column names.}
 
-\item{top_term}{Integer. Number of top terms to display per group/facet
-combination, ranked by the coloring metric: smallest values for p-value
-columns, largest values otherwise. Default: \code{6} for all plot types
-except \code{"enrichmap"} which defaults to \code{100}. Note that terms are
-not filtered globally — the top terms are selected independently within each
-combination of \code{split_by}, \code{group_by}, and \code{facet_by} levels.}
+\item{top_term}{Integer. Number of rows to keep per combination of
+\code{split_by}, \code{group_by}, and \code{facet_by} levels, after
+ordering by \code{order_by}. Default: \code{6} for all plot types except
+\code{"enrichmap"} which defaults to \code{100}. Ignored with a warning
+when \code{select} is supplied. See the \emph{Term ordering and selection}
+section.}
 
 \item{plot_type}{Character. The type of plot to generate. One of:
 \code{"bar"}, \code{"dot"}, \code{"lollipop"}, \code{"network"},
@@ -181,29 +184,26 @@ Default: \code{NULL}.}
 Default: \code{"_"}.}
 
 \item{metric}{Character. The column name in \code{data} to use for coloring
-terms, or two column names separated by \code{":"} to use one column for
-coloring and another for significance. \code{"p.adjust"} (default),
-\code{"pvalue"}, and \code{"qvalue"} are transformed with
-\eqn{-log_{10}} so that more significant terms have higher values; other
-columns are used as-is. With \code{"zScore:p.adjust"}, cells are colored by
-\code{zScore} while \code{cutoff} is applied to \code{p.adjust}. A single
-column is shorthand for \code{"column:column"}. See the
-\emph{Metric transformation} section.}
+terms. \code{"p.adjust"} (default), \code{"pvalue"}, and \code{"qvalue"}
+are transformed with \eqn{-log_{10}} so that more significant terms have
+higher values; other columns are used as-is. Use \code{sig_metric} to mark
+by a different significance column. The deprecated two-column form
+\code{"color:significance"} (e.g. \code{"zScore:p.adjust"}) still works but
+warns; use \code{metric = "zScore", sig_metric = "p.adjust"} instead. A
+single column without \code{sig_metric} is shorthand for
+\code{"column:p.adjust"} (the significance column is resolved as described
+for \code{sig_metric}). See the \emph{Metric transformation} section.}
 
 \item{cutoff}{Numeric. A significance threshold applied to the significance
-metric (the column after \code{":"} in \code{metric}, or \code{metric}
-itself when no modifier is given). Default: \code{NULL} (no marking).
-When \code{metric} supplies a separate significance metric, a term failing
-the cutoff in every group is dropped before \code{top_term} selection. A
-term that passes in at least one group is kept in all of them, so its
-cells are not left empty. Dot, lollipop, and comparison plots are the
-exception: they show insignificant terms in gray, so nothing is dropped.
-The behavior on the plot itself depends on \code{plot_type}:
+metric (\code{sig_metric}). It \strong{marks} cells and never changes which
+rows are displayed; filtering is the job of \code{select}, \code{top_term},
+and \code{.term_rank}. Default: \code{NULL} (no marking).
+The mark depends on \code{plot_type}:
 \itemize{
 \item \code{"bar"} — Adds a vertical dashed line at the transformed cutoff
 (e.g., \eqn{-log_{10}(0.05)}). No line is drawn when the significance
 metric differs from the coloring metric, since it would sit on a
-different scale; terms are still filtered.
+different scale.
 \item \code{"dot"}, \code{"lollipop"}, \code{"comparison"} — Terms that
 fail the cutoff are colored gray with the legend label from
 \code{fill_cutoff_name}, while fill color still follows the coloring
@@ -212,13 +212,47 @@ metric.
 significance metric passes the cutoff, plus a legend entry labelled
 \code{"<significance metric> < <cutoff>"} (legend title from
 \code{label_name}, default \code{"Significance"}).
-\item \code{"network"}, \code{"enrichmap"}, \code{"wordcloud"} — Nothing
-is marked on the plot; terms are still filtered when a significance
-metric is given.
+\item \code{"network"}, \code{"enrichmap"}, \code{"wordcloud"} — Not
+supported: these plots draw no cell to mark, so a non-\code{NULL}
+\code{cutoff} raises an error.
 }
-Without a separate significance metric, this parameter only marks terms —
-it does not filter them. Use
-\code{top_term} to control how many terms are shown.}
+The displayed rows are identical to the same call with \code{cutoff = NULL}:
+a term that fails the cutoff everywhere is still plotted, just without a
+mark. Use \code{select} (e.g., \code{select = ".term_rank <= 10"}),
+\code{top_term}, or \code{order_by} to choose which terms are shown.}
+
+\item{sig_metric}{Character. The significance column used by \code{cutoff}.
+This is the supported alternative to the deprecated
+\code{"color:significance"} form of \code{metric}, and it wins when both
+are given. When \code{NULL}, a \code{":column"} suffix on \code{metric} is
+used (with a deprecation warning); otherwise the function picks the first
+of \code{p.adjust}, \code{Adjusted.P.value}, \code{qvalue}, \code{pvalue}
+and \code{P.value} that the data has (falling back to the coloring metric).
+It also provides the default \code{order_by}. This makes a single metric
+behave like \code{"column:p.adjust"} for both \pkg{clusterProfiler} and
+\pkg{enrichR} input. Default: \code{NULL}.}
+
+\item{order_by}{Character. Comma-separated
+\code{\link[dplyr:arrange]{dplyr::arrange()}} expressions used to rank rows
+before selection. A bare p-value column (\code{pvalue}, \code{p.adjust},
+\code{qvalue}), enrichR's \code{P.value}/\code{Adjusted.P.value}, or
+\code{Rank} is ordered ascending, any other bare column descending;
+explicit expressions such as \code{"desc(zScore)"} are used as-is. The fill
+metric (descending) and \code{Description} (ascending) are appended as
+tie-breakers when not already named. Default: \code{NULL}, which uses the
+detected significance column (\code{sig_metric}).}
+
+\item{select}{Character. A row-level predicate evaluated with
+\code{\link[dplyr:filter]{dplyr::filter()}} after ordering, per
+\code{split_by}/\code{group_by}/\code{facet_by} group. It may reference any
+column plus \code{row_number()}, \code{n()}, \code{.row_number},
+\code{.n_rows}, and \code{.term_rank}. For example,
+\code{"row_number() <= 2"} keeps two rows per group,
+\code{".row_number <= 2"} keeps two rows overall, and
+\code{".term_rank <= 10"} keeps the 10 best terms with all of their rows.
+Conditions are applied to the same rows, so a second condition does not
+renumber after the first. When supplied, it replaces \code{top_term}.
+Default: \code{NULL}.}
 
 \item{palette}{Character. Color palette name for the fill scale. See
 \code{\link[plotthis:show_palettes]{plotthis::show_palettes()}} for
