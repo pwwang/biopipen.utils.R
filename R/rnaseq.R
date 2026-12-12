@@ -4,8 +4,9 @@
 #' @param meta Metadata data frame with sample information. If a `Sample` column is present, it will be used as the sample identifier,
 #' which is the column name in `exprs`.
 #' @param group_by Column name in `meta` to group samples for differential expression analysis
-#' @param ident_1 First identity to compare against
-#' @param ident_2 Second identity to compare against
+#' @param ident_1 Numerator identity: a positive `log2FC` means the gene is expressed
+#' higher in `ident_1` than in `ident_2`.
+#' @param ident_2 Denominator identity.
 #' If not specified, the rest of the samples will be used as the second identity.
 #' @param paired_by Column name in `meta` for paired samples.
 #' For example, `Subject`, for each subject, there should be only one sample in each group (`ident_1` and `ident_2`).
@@ -17,6 +18,12 @@
 #' If set to 1, the analysis will run in single-threaded mode.
 #' If set to a value greater than 1, the analysis will run in multi-threaded mode.
 #' This is only applicable for DESeq2.
+#' @details `ident_1` is the **numerator** of the reported fold change: a positive `log2FC`
+#' means the gene is expressed higher in `ident_1` than in `ident_2`, matching the convention
+#' of [Seurat::FindMarkers()] and of `MarkersFinder`. Versions up to 0.5.3 ordered the factor
+#' levels the other way round and therefore reported `ident_2 / ident_1`, inverting the sign;
+#' see NEWS.md.
+#'
 #' @return A data frame with differential expression results.
 #' With attributes:
 #' - `object`: The input expression matrix
@@ -65,7 +72,13 @@ RunDEGAnalysis <- function(
     }
     meta <- meta %>%
         filter(!!sym(group_by) %in% c(ident_1, ident_2)) %>%
-        mutate(!!sym(group_by) := factor(!!sym(group_by), levels = c(ident_1, ident_2)))
+        # ident_1 MUST be the second level. Both engines below report the LAST coefficient
+        # (DESeq2::results() with no contrast; edgeR::glmLRT(coef = 2)), and under treatment
+        # coding that coefficient is the second level versus the first. With ident_1 second,
+        # the reported log2FC is ident_1 / ident_2, so a positive log2FC means HIGHER IN
+        # ident_1. The previous order was c(ident_1, ident_2), which reported ident_2 /
+        # ident_1 and silently inverted the sign of every fold change.
+        mutate(!!sym(group_by) := factor(!!sym(group_by), levels = c(ident_2, ident_1)))
     table_vec <- table(meta[[group_by]])
     stopifnot("[RunDEGAnalysis] Comparison requires at least 3 samples in each group." =
         all(table_vec >= 3))
@@ -111,8 +124,9 @@ RunDEGAnalysis <- function(
 #' @param exprs Expression matrix with genes as rows and samples as columns.
 #' @param meta Metadata data frame with sample information.
 #' @param group_by Column name in `meta` to group samples for differential expression analysis
-#' @param ident_1 First identity to compare against
-#' @param ident_2 Second identity to compare against
+#' @param ident_1 Numerator identity: a positive `log2FC` means the gene is expressed
+#' higher in `ident_1` than in `ident_2`.
+#' @param ident_2 Denominator identity.
 #' @param paired_by Column name in `meta` for paired samples.
 #' @param log Logger
 #' @param ncores Number of cores to use for parallel processing.
@@ -160,8 +174,9 @@ RunDEGAnalysis <- function(
 #' @param exprs Expression matrix with genes as rows and samples as columns.
 #' @param meta Metadata data frame with sample information.
 #' @param group_by Column name in `meta` to group samples for differential expression analysis
-#' @param ident_1 First identity to compare against
-#' @param ident_2 Second identity to compare against
+#' @param ident_1 Numerator identity: a positive `log2FC` means the gene is expressed
+#' higher in `ident_1` than in `ident_2`.
+#' @param ident_2 Denominator identity.
 #' @param paired_by Column name in `meta` for paired samples.
 #' @param log Logger
 #' @param ncores Number of cores to use for parallel processing, not used in this function.

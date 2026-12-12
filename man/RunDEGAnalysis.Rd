@@ -22,9 +22,10 @@ RunDEGAnalysis(
 
 \item{group_by}{Column name in \code{meta} to group samples for differential expression analysis}
 
-\item{ident_1}{First identity to compare against}
+\item{ident_1}{Numerator identity: a positive \code{log2FC} means the gene is expressed
+higher in \code{ident_1} than in \code{ident_2}.}
 
-\item{ident_2}{Second identity to compare against
+\item{ident_2}{Denominator identity.
 If not specified, the rest of the samples will be used as the second identity.}
 
 \item{paired_by}{Column name in \code{meta} for paired samples.
@@ -59,4 +60,11 @@ With attributes:
 }
 \description{
 Run differential gene expression analysis
+}
+\details{
+\code{ident_1} is the \strong{numerator} of the reported fold change: a positive \code{log2FC}
+means the gene is expressed higher in \code{ident_1} than in \code{ident_2}, matching the convention
+of \code{\link[Seurat:FindMarkers]{Seurat::FindMarkers()}} and of \code{MarkersFinder}. Versions up to 0.5.3 ordered the factor
+levels the other way round and therefore reported \code{ident_2 / ident_1}, inverting the sign;
+see NEWS.md.
 }

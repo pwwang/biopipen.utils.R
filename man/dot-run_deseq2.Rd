@@ -13,9 +13,10 @@
 
 \item{group_by}{Column name in \code{meta} to group samples for differential expression analysis}
 
-\item{ident_1}{First identity to compare against}
+\item{ident_1}{Numerator identity: a positive \code{log2FC} means the gene is expressed
+higher in \code{ident_1} than in \code{ident_2}.}
 
-\item{ident_2}{Second identity to compare against}
+\item{ident_2}{Denominator identity.}
 
 \item{paired_by}{Column name in \code{meta} for paired samples.}
 
