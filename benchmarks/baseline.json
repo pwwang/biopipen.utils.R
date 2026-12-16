@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "package": "biopipen.utils",
+  "task": "t_1af1406c",
+  "generated_at": "2026-12-16T00:59:21-0700",
+  "git": {
+    "base_ref": "origin/master",
+    "working_branch": "opt/aggressive-optimization"
+  },
+  "environment": {
+    "r_version": "R version 4.5.3 (2026-03-11)",
+    "platform": "x86_64-conda-linux-gnu",
+    "cpu_count": 32,
+    "rscript": "/home/pwwang/miniconda3/lib/R/bin/Rscript"
+  },
+  "cold_load": {
+    "command": "Rscript --vanilla -e '.libPaths(c(<templib>, .libPaths())); invisible(loadNamespace(\"biopipen.utils\"))'",
+    "runs": 5,
+    "startup_seconds": {
+      "median": 0.157999999999994,
+      "min": 0.137,
+      "max": 0.201999999999998,
+      "runs": [0.201999999999998, 0.137, 0.180999999999997, 0.152999999999999, 0.157999999999994]
+    },
+    "load_seconds": {
+      "median": 5.416,
+      "min": 4.782,
+      "max": 8.027,
+      "runs": [5.416, 8.027, 7.822, 4.782, 4.993]
+    },
+    "delta_seconds": 5.25800000000001
+  },
+  "pure_call": {
+    "description": "no stable exported pure callable identified (exports are Seurat/pipeline utilities with side effects)",
+    "probe_kind": "import_only",
+    "note": "no stable exported pure callable identified for this package; only cold_load is recorded"
+  }
+}
