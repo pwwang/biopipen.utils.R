@@ -17,7 +17,6 @@
 #' @importFrom rlang sym
 #' @importFrom scales number
 #' @importFrom dplyr slice_head arrange pull filter rename
-#' @importFrom scplotter MarkersPlot
 #' @seealso [scplotter::MarkersPlot()]
 #' @examples
 #' \donttest{
@@ -161,7 +160,7 @@ VizDEGs <- function(
         }
     }
 
-    p <- MarkersPlot(
+    p <- scplotter::MarkersPlot(
         markers = markers, object = object,
         plot_type = plot_type,
         each = each,
@@ -213,7 +212,6 @@ VizDEGs <- function(
 #' @importFrom rlang %||% sym
 #' @importFrom dplyr mutate if_else select all_of n
 #' @importFrom tidyr pivot_longer pivot_wider
-#' @importFrom plotthis ViolinPlot BoxPlot ScatterPlot BarPlot
 #' @examples
 #' \donttest{
 #' set.seed(8525)
@@ -283,7 +281,7 @@ VizSeuratCellQC <- function(
         mutate(QC = factor(if_else(!!sym(".QC"), "passed", "failed"), levels = c("failed", "passed")))
 
     if (plot_type == "scatter") {
-        ScatterPlot(
+        plotthis::ScatterPlot(
             df,
             x = scatter_x, y = "value", color_by = "QC",
             facet_by = "feature", facet_scales = "free_y", palette = palette, ...
@@ -293,12 +291,12 @@ VizSeuratCellQC <- function(
             df$Sample <- ""
         }
         if (plot_type == "violin") {
-            ViolinPlot(df,
+            plotthis::ViolinPlot(df,
                 x = "Sample", y = "value", palette = palette, add_point = TRUE,
                 add_box = TRUE, facet_by = "feature", facet_scales = "free_y", group_by = "QC", ...
             )
         } else {
-            BoxPlot(df,
+            plotthis::BoxPlot(df,
                 x = "Sample", y = "value", palette = palette, add_point = TRUE,
                 facet_by = "feature", facet_scales = "free_y", group_by = "QC", ...
             )
@@ -315,7 +313,7 @@ VizSeuratCellQC <- function(
         args$group_by <- "QC"
         args$facet_scales <- "free_y"
         args$palette <- palette
-        do_call(BarPlot, args)
+        do_call(plotthis::BarPlot, args)
     } else if (plot_type == "ridge") {
         plotthis::RidgePlot(df,
             x = "value", group_by = "QC", facet_by = "feature", palette = palette,
@@ -357,7 +355,6 @@ VizSeuratCellQC <- function(
 #' @param ... Additional arguments to pass to the plot function [plotthis::BarPlot()]
 #' @return The plot
 #' @export
-#' @importFrom plotthis Histogram BoxPlot ViolinPlot
 #' @examples
 #' \donttest{
 #' set.seed(8525)
@@ -388,17 +385,17 @@ VizSeuratGeneQC <- function(
     object@misc$gene_qc$QC <- factor(ifelse(object@misc$gene_qc$QC, "passed", "failed"), levels = c("failed", "passed"))
     plot_type <- match.arg(plot_type)
     if (plot_type == "histogram") {
-        Histogram(object@misc$gene_qc,
+        plotthis::Histogram(object@misc$gene_qc,
             x = "Count", group_by = "QC", facet_by = "Sample",
             palette = palette, ylab = ylab, ...
         )
     } else if (plot_type == "box") {
-        BoxPlot(object@misc$gene_qc,
+        plotthis::BoxPlot(object@misc$gene_qc,
             x = "Sample", y = "Count", group_by = "QC",
             palette = palette, ylab = ylab, ...
         )
     } else if (plot_type == "violin") {
-        ViolinPlot(object@misc$gene_qc,
+        plotthis::ViolinPlot(object@misc$gene_qc,
             x = "Sample", y = "Count", group_by = "QC",
             palette = palette, ylab = ylab, ...
         )
@@ -538,8 +535,6 @@ VizSeuratContamination <- function(
 #' * For 'pk' or 'pK', additional arguments to pass to [plotthis::LinePlot]
 #' @return The plot
 #' @export
-#' @importFrom plotthis PieChart LinePlot
-#' @importFrom scplotter CellDimPlot
 #' @examples
 #' \donttest{
 #' datadir <- system.file("extdata", "scrna", package = "biopipen.utils")
@@ -574,13 +569,13 @@ VizSeuratDoublets <- function(object, plot_type = c("dim", "pie", "pk", "pK"), p
 
     col <- paste0(object@misc$doublets$tool, "_DropletType")
     if (plot_type == "dim") {
-        CellDimPlot(object, group_by = col, palette = palette, ...)
+        scplotter::CellDimPlot(object, group_by = col, palette = palette, ...)
     } else if (plot_type == "pie") {
-        PieChart(object@meta.data, x = col, palette = palette, label = ".y", ...)
+        plotthis::PieChart(object@meta.data, x = col, palette = palette, label = ".y", ...)
     } else if (plot_type == "pk" || plot_type == "pK") {
         stopifnot("[VizSeuratDoublets] 'pk' or 'pK' plot is only available for 'DoubletFinder'" = object@misc$doublets$tool == "DoubletFinder")
 
-        LinePlot(
+        plotthis::LinePlot(
             data = object@misc$doublets$bcmvn,
             fill_point_by_x_if_no_group = FALSE, color_line_by_x_if_no_group = FALSE,
             x = "pK", y = "BCmetric", highlight = "Selected", ...
@@ -635,8 +630,6 @@ VizSeuratDoublets <- function(object, plot_type = c("dim", "pie", "pk", "pK"), p
 #'
 #' @export
 #' @importFrom SeuratObject DefaultDimReduc Idents
-#' @importFrom plotthis palette_this
-#' @importFrom scplotter CellDimPlot FeatureStatPlot
 VizSeuratMap2Ref <- function(
     query, ref, features = NULL,
     split_by = NULL,
@@ -773,7 +766,7 @@ VizSeuratMap2Ref <- function(
 
     combine_plots <- getFromNamespace("combine_plots", "plotthis")
     if (isTRUE(is_mappingscore_case)) {
-        p_q <- FeatureStatPlot(
+        p_q <- scplotter::FeatureStatPlot(
             query,
             features = features_q,
             plot_type = plot_type,
@@ -783,7 +776,7 @@ VizSeuratMap2Ref <- function(
             keep_empty = TRUE,
             ...
         )
-        p_r <- CellDimPlot(
+        p_r <- scplotter::CellDimPlot(
             ref,
             group_by = ident_r,
             reduction = reduction_r,
@@ -798,7 +791,7 @@ VizSeuratMap2Ref <- function(
         )
     } else if (plot_type == "dim" && feat_types[1] != "numeric") {
         p_q <- lapply(features_q, function(feat) {
-            CellDimPlot(
+            scplotter::CellDimPlot(
                 query,
                 group_by = feat,
                 reduction = reduction_q,
@@ -808,7 +801,7 @@ VizSeuratMap2Ref <- function(
             )
         })
         p_r <- lapply(features_r, function(feat) {
-            CellDimPlot(
+            scplotter::CellDimPlot(
                 ref,
                 group_by = feat,
                 reduction = reduction_r,
@@ -822,7 +815,7 @@ VizSeuratMap2Ref <- function(
             guides = guides, design = design
         )
     } else {
-        p_q <- FeatureStatPlot(
+        p_q <- scplotter::FeatureStatPlot(
             query,
             features = features_q,
             plot_type = plot_type,
@@ -832,7 +825,7 @@ VizSeuratMap2Ref <- function(
             keep_empty = TRUE,
             ...
         )
-        p_r <- FeatureStatPlot(
+        p_r <- scplotter::FeatureStatPlot(
             ref,
             features = features_r,
             plot_type = plot_type,
