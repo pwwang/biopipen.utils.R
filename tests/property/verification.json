@@ -1,0 +1,128 @@
+{
+ "repo": "biopipen.utils.R",
+ "suite": {
+  "rc": 0,
+  "n": 21,
+  "wall_s": 22.53,
+  "failed": 0,
+  "errored": 0,
+  "skipped": 0,
+  "passing": 21
+ },
+ "collect_missing": [],
+ "checks": [],
+ "prefix_results": [
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::GetIdentityColumn picks the shortest/keyword candidate and return_all returns all matches",
+   "pre_fix_commit": "049287b51ea9e62b513f2af91a6cf21dac04ac3d",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-modules.R::RunModuleScoring preserves existing metadata and names unnamed or repeated modules stably",
+   "pre_fix_commit": "23f27d72103bf1da863f23ff53f8250ac850e250",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::RunDEGAnalysis puts ident_1 last so log2FC is ident_1 / ident_2",
+   "pre_fix_commit": "2ccba67cca1a6904e6bc36d6878c2912096563e6",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::.load_expression_data reports the sample and missing path",
+   "pre_fix_commit": "441c405f03b2168389d95eb00ebb1214db64dfb3",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::EnsureSeuratScaleData merges missing rows without touching existing rows or metadata names",
+   "pre_fix_commit": "4a7d6fef4e7f426d8a5721bd4d316a54887739a1",
+   "outcome": "errored_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-core.R::Reporter$image returns well-formed components for static and interactive plots",
+   "pre_fix_commit": "73d97c4adccb42eeba85277fe45ebe7df60b307e",
+   "outcome": "load_or_run_error_pre_fix",
+   "detail": "Error: The packages \"mygene\" and \"enrichR\" are required.\nExecution halted\n"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-core.R::require_package uses Python distribution metadata for installed packages",
+   "pre_fix_commit": "822310d7336488e1bbd018c33397ea13b7cf5f7d",
+   "outcome": "errored_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::ConvertAnnDataToSeurat accepts .Rds and other documented outfile extensions",
+   "pre_fix_commit": "82f3c85a87ccd415fc11ce4967a379ab0b9eadef",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::RunSeuratDEAnalysis cache separates results computed on different assays",
+   "pre_fix_commit": "888e6bac6db77580352c4ed29176561f5edcf5bc",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::sctype_score is finite with zero-variance marker genes and equivalent empty gs2",
+   "pre_fix_commit": "930eb5976b7a6709ce6946c27335293f102d8db8",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::marker converters preserve direction semantics and canonical columns",
+   "pre_fix_commit": "979e0f52ab391072651058fa0ced50b2fdca5d83",
+   "outcome": "errored_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::marker filters and majority_vote are sound and deterministic",
+   "pre_fix_commit": "979e0f52ab391072651058fa0ced50b2fdca5d83",
+   "outcome": "errored_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::.expand_number, .expand_findclusters_resolution and .recode_clusters preserve ordering",
+   "pre_fix_commit": "b7cb773f88d777d16a31e95d6e1eabe9db3ff1b4",
+   "outcome": "errored_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-core.R::case_info builds sectioned prefixes with hyphen slugs and creates targets",
+   "pre_fix_commit": "c4f56139389cd88f4a92529127bdd9676aee33e0",
+   "outcome": "errored_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::RunSeuratDEAnalysis replaces infinite avg_log2FC with finite sentinels",
+   "pre_fix_commit": "c520ced6c32e8eabcb730d4467826a029ca80cc9",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-core.R::Cache signatures are deterministic and injective and caches round-trip data",
+   "pre_fix_commit": "d0c202feb273f67c4f8b6c2c6d3520a3e5c3114a",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::RunSeuratUMAP forwards and records the resolved reduction and umap-learn metric",
+   "pre_fix_commit": "d477e8d82ccba1ee0623eae9a1b55e79087afe43",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-core.R::write_table/read_table round-trip preserves data, factor levels and literal names",
+   "pre_fix_commit": "d821265e9c3137a836945d401edc250a4ada5995",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-core.R::run_command exposes the original output when a command fails",
+   "pre_fix_commit": "ea2c82d5a2cd57526d6fc10a3642f410a9cc70ec",
+   "outcome": "failed_pre_fix"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::AddSeuratCommand records the exact name, params, call string, assay and timestamp",
+   "pre_fix_commit": "f2620616a60052824e0eb1c048277bcfc578f38c",
+   "outcome": "load_or_run_error_pre_fix",
+   "detail": "Warning message:\nreplacing previous import \u2018tidyseurat::add_count\u2019 by \u2018dplyr::add_count\u2019 when loading \u2018biopipen.utils\u2019 \nError: object \u2018PrepareEnrichrResult\u2019 is not exported by 'namespace:plotthis'\nExecution halted\n"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::RunSeuratDEAnalysis missing identities warn and return an empty result or error",
+   "pre_fix_commit": "fc16d0dbcde8dafe481e741cbdb145a8557507c9",
+   "outcome": "errored_pre_fix"
+  }
+ ],
+ "demonstrated": {
+  "failed_pre_fix": 12,
+  "load_or_run_error_pre_fix": 2,
+  "errored_pre_fix": 7
+ }
+}

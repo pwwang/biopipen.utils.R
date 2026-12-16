@@ -1,0 +1,1603 @@
+{
+ "repo": "biopipen.utils.R",
+ "tests": [
+  {
+   "nodeid": "tests/testthat/test-property-core.R::Cache signatures are deterministic and injective and caches round-trip data",
+   "invariant": "Cache signatures are a deterministic, injective fingerprint of object structure and saved caches round-trip identical values.",
+   "primary_fix": "203533b3a8e5e9d1f6d6bae00d2172d8888ec3b3",
+   "fix_commits": [
+    "203533b3a8e5e9d1f6d6bae00d2172d8888ec3b3",
+    "a29eaf3860d156e25d137551f58927836a757490",
+    "4c4f5d1039b3c369e6c18105a57284aaf116723e",
+    "334312b3bf868975a6b9880200c1549d95bf186d",
+    "438623ff08ada3b01bea2d1f0926b7d878255633",
+    "d5e7d6abdf3fe47bc7cbccf6cacc36e500489c0b",
+    "920ce022244f488d6140562cf2f2f8434af6b43d",
+    "2b7cc566234b6d94e8a08864a8ac2e1cbd323e75",
+    "888e6bac6db77580352c4ed29176561f5edcf5bc"
+   ],
+   "pre_fix_commit": "d0c202feb273f67c4f8b6c2c6d3520a3e5c3114a",
+   "demonstrated": "confirmed: FAILED at pre-fix d0c202feb2"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-core.R::Reporter$image returns well-formed components for static and interactive plots",
+   "invariant": "Reporter$image returns a well-formed image or plotly component with exactly the requested download entries.",
+   "primary_fix": "9266177a6fd476f90e8658fb0d8683209e742410",
+   "fix_commits": [
+    "9266177a6fd476f90e8658fb0d8683209e742410"
+   ],
+   "pre_fix_commit": "73d97c4adccb42eeba85277fe45ebe7df60b307e",
+   "demonstrated": "not demonstrated: package load/run error at pre-fix 73d97c4adc"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-core.R::write_table/read_table round-trip preserves data, factor levels and literal names",
+   "invariant": "write_table/read_table round-trip preserves values, types, factor levels and literal column names for annotated and plain tables.",
+   "primary_fix": "1a0d6a02262fb0bdd2de131741634b15a9a5264f",
+   "fix_commits": [
+    "1a0d6a02262fb0bdd2de131741634b15a9a5264f",
+    "5e46310f2f9b660f1ceb9178b212671e12c223d8",
+    "75719fd78754804bf48ad4c014852fb41a224040"
+   ],
+   "pre_fix_commit": "d821265e9c3137a836945d401edc250a4ada5995",
+   "demonstrated": "confirmed: FAILED at pre-fix d821265e9c"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-core.R::case_info builds sectioned prefixes with hyphen slugs and creates targets",
+   "invariant": "case_info composes sectioned prefixes from hyphen slugified segments, strips sections from the name and creates the target path.",
+   "primary_fix": "5f9b84e640a9d9101aca85f04db42b706d024426",
+   "fix_commits": [
+    "5f9b84e640a9d9101aca85f04db42b706d024426",
+    "98ca3c6495eed50a684ffa4783942f1cb97aad3d"
+   ],
+   "pre_fix_commit": "c4f56139389cd88f4a92529127bdd9676aee33e0",
+   "demonstrated": "confirmed: ERRORED at pre-fix c4f5613938"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-core.R::run_command exposes the original output when a command fails",
+   "invariant": "run_command reports the failing exit code while streaming the command's original output to stderr in full.",
+   "primary_fix": "d477e8d82ccba1ee0623eae9a1b55e79087afe43",
+   "fix_commits": [
+    "d477e8d82ccba1ee0623eae9a1b55e79087afe43"
+   ],
+   "pre_fix_commit": "ea2c82d5a2cd57526d6fc10a3642f410a9cc70ec",
+   "demonstrated": "confirmed: FAILED at pre-fix ea2c82d5a2"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-core.R::require_package uses Python distribution metadata for installed packages",
+   "invariant": "require_package for Python accepts distributions present in importlib.metadata even without an importable module and rejects missing ones.",
+   "primary_fix": "7f49d162a6fef18af9fe95878e82aebe4ff392b7",
+   "fix_commits": [
+    "7f49d162a6fef18af9fe95878e82aebe4ff392b7"
+   ],
+   "pre_fix_commit": "822310d7336488e1bbd018c33397ea13b7cf5f7d",
+   "demonstrated": "confirmed: ERRORED at pre-fix 822310d733"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-modules.R::RunModuleScoring preserves existing metadata and names unnamed or repeated modules stably",
+   "invariant": "RunModuleScoring preserves existing metadata columns and keeps each repeated module's columns distinct and stably named.",
+   "primary_fix": "0db45dc7e39a2ea801c02969a5a7c88dad816cc7",
+   "fix_commits": [
+    "0db45dc7e39a2ea801c02969a5a7c88dad816cc7"
+   ],
+   "pre_fix_commit": "23f27d72103bf1da863f23ff53f8250ac850e250",
+   "demonstrated": "confirmed: FAILED at pre-fix 23f27d7210"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::marker converters preserve direction semantics and canonical columns",
+   "invariant": "Marker converters canonicalize columns, map direction aliases consistently and preserve positive/negative gene semantics in every target format.",
+   "primary_fix": "76b0a7d99cd965b0e38abb2c33f51c5a1e2ca9dc",
+   "fix_commits": [
+    "76b0a7d99cd965b0e38abb2c33f51c5a1e2ca9dc"
+   ],
+   "pre_fix_commit": "979e0f52ab391072651058fa0ced50b2fdca5d83",
+   "demonstrated": "confirmed: ERRORED at pre-fix 979e0f52ab"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::marker filters and majority_vote are sound and deterministic",
+   "invariant": "Marker filters select exactly the matching rows or error loudly, and majority_vote returns the per-cluster mode ignoring unknown and NA labels.",
+   "primary_fix": "76b0a7d99cd965b0e38abb2c33f51c5a1e2ca9dc",
+   "fix_commits": [
+    "76b0a7d99cd965b0e38abb2c33f51c5a1e2ca9dc"
+   ],
+   "pre_fix_commit": "979e0f52ab391072651058fa0ced50b2fdca5d83",
+   "demonstrated": "confirmed: ERRORED at pre-fix 979e0f52ab"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::sctype_score is finite with zero-variance marker genes and equivalent empty gs2",
+   "invariant": "sctype_score returns finite per-cell-type scores when marker genes have zero variance and treats empty negative sets like NULL.",
+   "primary_fix": "5c4507d560af6845e2065bb9c270a4a161bcc31e",
+   "fix_commits": [
+    "5c4507d560af6845e2065bb9c270a4a161bcc31e"
+   ],
+   "pre_fix_commit": "930eb5976b7a6709ce6946c27335293f102d8db8",
+   "demonstrated": "confirmed: FAILED at pre-fix 930eb5976b"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::.expand_number, .expand_findclusters_resolution and .recode_clusters preserve ordering",
+   "invariant": "Resolution and cluster helpers expand numeric specs, collapse duplicates keeping the last occurrence and recode cluster levels in order.",
+   "primary_fix": "d86449ed10371e6ffb1f2536ebb0bd95f996cc12",
+   "fix_commits": [
+    "d86449ed10371e6ffb1f2536ebb0bd95f996cc12",
+    "bc3d343667610a0140e3dd807694a01220351399",
+    "17659a94ff30819cdbd2f6537b91f338c8533211"
+   ],
+   "pre_fix_commit": "b7cb773f88d777d16a31e95d6e1eabe9db3ff1b4",
+   "demonstrated": "confirmed: ERRORED at pre-fix b7cb773f88"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::.load_expression_data reports the sample and missing path",
+   "invariant": ".load_expression_data's stop message includes both the sample name and the missing path.",
+   "primary_fix": "a3aaf09d954a5700dcd0e8c89d1a0e5549be1207",
+   "fix_commits": [
+    "a3aaf09d954a5700dcd0e8c89d1a0e5549be1207",
+    "958ff4c691d3ec8f9bf9c699c610cd6b71e427ae"
+   ],
+   "pre_fix_commit": "441c405f03b2168389d95eb00ebb1214db64dfb3",
+   "demonstrated": "confirmed: FAILED at pre-fix 441c405f03"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::GetIdentityColumn picks the shortest/keyword candidate and return_all returns all matches",
+   "invariant": "GetIdentityColumn returns all matching metadata columns with the shortest keyword-preferred candidate chosen by default.",
+   "primary_fix": "71e90a6866fb375637850500f41901f3d5fd3d91",
+   "fix_commits": [
+    "71e90a6866fb375637850500f41901f3d5fd3d91",
+    "abefc4fa759d0b324ff32c526367825251355e99"
+   ],
+   "pre_fix_commit": "049287b51ea9e62b513f2af91a6cf21dac04ac3d",
+   "demonstrated": "confirmed: FAILED at pre-fix 049287b51e"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::EnsureSeuratScaleData merges missing rows without touching existing rows or metadata names",
+   "invariant": "EnsureSeuratScaleData adds only missing features, preserves existing scale.data rows and ignores metadata column names.",
+   "primary_fix": "8d66b8314f257e7e459aaa6c4b311e6ac24318da",
+   "fix_commits": [
+    "8d66b8314f257e7e459aaa6c4b311e6ac24318da",
+    "50630a8f7fe86163c4ca3db9ce3b1b1b16e8baf2",
+    "55e4e26b7f38ebff174d82d81a22e4fe3ebfe646",
+    "265149e25ddf65152b2f98e0406091b77a49f600",
+    "93c0d5f9cf5213b7c685a36ef88049ad2d587108",
+    "031020050efff0472ec1d16dc82c328b946b8fdd",
+    "c7eff448414314902ebdf3c7b8bd00063513b52f"
+   ],
+   "pre_fix_commit": "4a7d6fef4e7f426d8a5721bd4d316a54887739a1",
+   "demonstrated": "confirmed: ERRORED at pre-fix 4a7d6fef4e"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::RunSeuratUMAP forwards and records the resolved reduction and umap-learn metric",
+   "invariant": "RunSeuratUMAP resolves the reduction (explicit, integrated_new_reduction, pca) into RunUMAPArgs, records it and defaults umap-learn's metric to correlation.",
+   "primary_fix": "d50de6d78dd0fd70083bcc52a0b72812613e53fa",
+   "fix_commits": [
+    "d50de6d78dd0fd70083bcc52a0b72812613e53fa",
+    "3ba941e7495a7a06e77b8b1727cc3aea9d7c72a8",
+    "8c11abc388cd9b78874474d4b2eac7de56057806",
+    "d46e3ace497209f051a3305fc97c2d6830c03f6d",
+    "c567355a3393470ff08603ff18e87c8adbd8075b",
+    "01c8ac119c9f40f977b2d306c698142b32c38143",
+    "58a8a4b05c8631481fbb8d411bb8c9003f9ed9d5",
+    "4f5afa280b3c33a808d56d9db7c1a233f2465d0c"
+   ],
+   "pre_fix_commit": "d477e8d82ccba1ee0623eae9a1b55e79087afe43",
+   "demonstrated": "confirmed: FAILED at pre-fix d477e8d82c"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::RunSeuratDEAnalysis missing identities warn and return an empty result or error",
+   "invariant": "RunSeuratDEAnalysis returns a structured empty result with a warning when requested identities are missing and error=FALSE, or errors when error=TRUE.",
+   "primary_fix": "28f9c39c9a043fd55a3eb901242dff1f9c4f4fd0",
+   "fix_commits": [
+    "28f9c39c9a043fd55a3eb901242dff1f9c4f4fd0",
+    "990cfa6839ba1a2f7298938b2939cb4ee279c07e",
+    "1e3eaf91b7db3a46bd1218acabe85a8a73cffd2b",
+    "de4e80b8b8973f227a733397a9aecd89d0ec3282",
+    "e99435995a415c75aca5111a5fee139283dc50ab",
+    "e77f59b1e104f595ba2b3f44b0eff077aed658c9",
+    "0d0539af3b24ae4a852a2e680448ff176e29e016",
+    "5adb9cc36f3b02af8bb914ac40814efb5210ff40",
+    "477056d03c96cdcb3dcd74ecbf7b778c765f4f89"
+   ],
+   "pre_fix_commit": "fc16d0dbcde8dafe481e741cbdb145a8557507c9",
+   "demonstrated": "confirmed: ERRORED at pre-fix fc16d0dbcd"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::RunSeuratDEAnalysis replaces infinite avg_log2FC with finite sentinels",
+   "invariant": "RunSeuratDEAnalysis maps +/-Inf avg_log2FC to finite sentinels just beyond the finite extremes (or +/-9 when none) leaving finite values unchanged.",
+   "primary_fix": "3b693925f9b5d9afb391e9c6ac1a7f3e0f063e9e",
+   "fix_commits": [
+    "3b693925f9b5d9afb391e9c6ac1a7f3e0f063e9e"
+   ],
+   "pre_fix_commit": "c520ced6c32e8eabcb730d4467826a029ca80cc9",
+   "demonstrated": "confirmed: FAILED at pre-fix c520ced6c3"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::RunSeuratDEAnalysis cache separates results computed on different assays",
+   "invariant": "RunSeuratDEAnalysis cache keys include the assay so results computed on different assays do not collide.",
+   "primary_fix": "d0c202feb273f67c4f8b6c2c6d3520a3e5c3114a",
+   "fix_commits": [
+    "d0c202feb273f67c4f8b6c2c6d3520a3e5c3114a"
+   ],
+   "pre_fix_commit": "888e6bac6db77580352c4ed29176561f5edcf5bc",
+   "demonstrated": "confirmed: FAILED at pre-fix 888e6bac6d"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::ConvertAnnDataToSeurat accepts .Rds and other documented outfile extensions",
+   "invariant": "ConvertAnnDataToSeurat accepts all documented case variants of outfile extensions including .Rds and rejects unknown ones.",
+   "primary_fix": "171fee3c73ed28dde9a257c1387ee1f841ba8d34",
+   "fix_commits": [
+    "171fee3c73ed28dde9a257c1387ee1f841ba8d34"
+   ],
+   "pre_fix_commit": "82f3c85a87ccd415fc11ce4967a379ab0b9eadef",
+   "demonstrated": "confirmed: FAILED at pre-fix 82f3c85a87"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::AddSeuratCommand records the exact name, params, call string, assay and timestamp",
+   "invariant": "AddSeuratCommand records the supplied name, params, call string, assay and timestamp verbatim in the object's commands.",
+   "primary_fix": "98bb602ea5ffea499778117836544a951e6c40a3",
+   "fix_commits": [
+    "98bb602ea5ffea499778117836544a951e6c40a3"
+   ],
+   "pre_fix_commit": "f2620616a60052824e0eb1c048277bcfc578f38c",
+   "demonstrated": "not demonstrated: package load/run error at pre-fix f2620616a6"
+  },
+  {
+   "nodeid": "tests/testthat/test-property-scrna.R::RunDEGAnalysis puts ident_1 last so log2FC is ident_1 / ident_2",
+   "invariant": "RunDEGAnalysis puts ident_1 last in the grouping factor so positive log2FC denotes higher expression in ident_1.",
+   "primary_fix": "2ad92e56f63dd11f9c16be7c079b11a2e749e932",
+   "fix_commits": [
+    "2ad92e56f63dd11f9c16be7c079b11a2e749e932"
+   ],
+   "pre_fix_commit": "2ccba67cca1a6904e6bc36d6878c2912096563e6",
+   "demonstrated": "confirmed: FAILED at pre-fix 2ccba67cca"
+  }
+ ],
+ "commits": [
+  {
+   "sha": "9c7bfa8c28c0a170354108507fe1cefcfa16950e",
+   "date": "2026-12-11",
+   "subject": "ci: fix red build - pin RcppEigen for celda, refresh re-exports.Rd (#6)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI workflow pin and generated re-exports Rd refresh only"
+  },
+  {
+   "sha": "2ad92e56f63dd11f9c16be7c079b11a2e749e932",
+   "date": "2026-12-11",
+   "subject": "fix(RunDEGAnalysis): report log2FC as ident_1 / ident_2",
+   "module": "R/rnaseq.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::RunDEGAnalysis puts ident_1 last so log2FC is ident_1 / ident_2",
+   "reason": ""
+  },
+  {
+   "sha": "d50de6d78dd0fd70083bcc52a0b72812613e53fa",
+   "date": "2026-11-18",
+   "subject": "fix(RunSeuratUMAP): pass the resolved reduction to RunUMAP",
+   "module": "R/scrna-clustering.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::RunSeuratUMAP forwards and records the resolved reduction and umap-learn metric",
+   "reason": ""
+  },
+  {
+   "sha": "d477e8d82ccba1ee0623eae9a1b55e79087afe43",
+   "date": "2026-11-14",
+   "subject": "0.5.0 (#5)",
+   "module": "R/calling.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-core.R::run_command exposes the original output when a command fails",
+   "reason": ""
+  },
+  {
+   "sha": "1abaef54e33b436f682f44f21c6cc81229ee6efc",
+   "date": "2026-11-14",
+   "subject": "fix(ConvertAnnDataToSeurat): read the nullable string columns of anndata >= 0.13 h5ad files",
+   "module": "R/scrna-interop.R",
+   "kind": "code",
+   "test": null,
+   "reason": "fix targets anndata >= 0.13 binary HDF5 nullable-string layout; needs external h5ad fixture not constructible with a deterministic base-R generator"
+  },
+  {
+   "sha": "7d099ef5d248e3854a8f2ebe6d4295576035a928",
+   "date": "2026-11-13",
+   "subject": "fix(sctype_score): use utils::tail for safer tail operation on usable levels",
+   "module": "R/scrna-celltype-annotation.R",
+   "kind": "code",
+   "test": null,
+   "reason": "defensive utils::tail namespace qualification in sctype marker level selection; no behavioural invariant observable without a full marker-DB annotation run"
+  },
+  {
+   "sha": "a3aaf09d954a5700dcd0e8c89d1a0e5549be1207",
+   "date": "2026-10-30",
+   "subject": "fix: fix the stop message of .load_expression_data",
+   "module": "R/scrna-utils.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::.load_expression_data reports the sample and missing path",
+   "reason": ""
+  },
+  {
+   "sha": "259c878a281ceaf6af8a6f0e89b14211e7f87e17",
+   "date": "2026-10-14",
+   "subject": "test: Skip ScInfeR runner tests when ScInfeR is not installed (#4)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "test-only change skipping optional ScInfeR runner tests when ScInfeR is absent"
+  },
+  {
+   "sha": "5c4507d560af6845e2065bb9c270a4a161bcc31e",
+   "date": "2026-09-30",
+   "subject": "fix(sctype_score): add guards for zero-variance genes and empty score matrices",
+   "module": "R/scrna-celltype-annotation.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::sctype_score is finite with zero-variance marker genes and equivalent empty gs2",
+   "reason": ""
+  },
+  {
+   "sha": "081e2da74c6fc15fd4f8a8120fe8b49e707d4817",
+   "date": "2026-09-22",
+   "subject": "fix(RunCellTypeAnnotation): patch ScInfeR's subtype_classification to handle all-zero marker columns",
+   "module": "R/scrna-celltype-annotation.R",
+   "kind": "code",
+   "test": null,
+   "reason": "requires optional ScInfeR package (not installed) to exercise the patched subtype_classification"
+  },
+  {
+   "sha": "0dd00f8b4eac9e9752be3ed8cff03a6163daeeb3",
+   "date": "2026-09-18",
+   "subject": "fix(sctype_score): enhance assay and layer handling for GetAssayData calls",
+   "module": "R/scrna-celltype-annotation.R",
+   "kind": "code",
+   "test": null,
+   "reason": "assay/layer argument resolution inside .run_celltypeannotation_sctype; requires full marker-DB Seurat annotation run rather than a standalone helper"
+  },
+  {
+   "sha": "d728a19d445fe0fdbc027c72b81a6ffe2af6ad03",
+   "date": "2026-09-18",
+   "subject": "fix(GS_PCA_Calculation): improve error handling for unscaled genes and ensure scaling",
+   "module": "R/scps.R",
+   "kind": "code",
+   "test": null,
+   "reason": "requires Bioconductor package GSEABase (not installed) for GS_PCA_Calculation"
+  },
+  {
+   "sha": "bac5caa542f4fc0cf7356e5f4af7db58a9cd5431",
+   "date": "2026-09-18",
+   "subject": "fix(VizDEGs): restrict plot types to 'heatmap' and 'dot' for scale.data recovery",
+   "module": "R/scrna-viz.R",
+   "kind": "code",
+   "test": null,
+   "reason": "plot-type guard around scale.data recovery in VizDEGs depends on scplotter plotting internals, not a pure data invariant"
+  },
+  {
+   "sha": "4c5db282e0dec32bb5b154be93ab7a9077c9cce2",
+   "date": "2026-09-17",
+   "subject": "fix(sctype_score): add cellmatch from scCATCH for marker assignment",
+   "module": "R/scrna-celltype-annotation.R",
+   "kind": "code",
+   "test": null,
+   "reason": "requires scCATCH cellmatch database (package not installed) to exercise cellmatch assignment"
+  },
+  {
+   "sha": "76b0a7d99cd965b0e38abb2c33f51c5a1e2ca9dc",
+   "date": "2026-09-17",
+   "subject": "feat(scrna-markers): move the universal marker-table helpers and majority_vote from biopipen (#3)",
+   "module": "R/biopipen.utils-package.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::marker converters preserve direction semantics and canonical columns",
+   "reason": ""
+  },
+  {
+   "sha": "50630a8f7fe86163c4ca3db9ce3b1b1b16e8baf2",
+   "date": "2026-09-06",
+   "subject": "fix(EnsureSeuratScaleData): remove GetResidual import and update residual handling logic",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::EnsureSeuratScaleData merges missing rows without touching existing rows or metadata names",
+   "reason": ""
+  },
+  {
+   "sha": "8d66b8314f257e7e459aaa6c4b311e6ac24318da",
+   "date": "2026-09-05",
+   "subject": "fix(EnsureSeuratScaleData): exclude metadata column names from missing features check",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::EnsureSeuratScaleData merges missing rows without touching existing rows or metadata names",
+   "reason": ""
+  },
+  {
+   "sha": "0db45dc7e39a2ea801c02969a5a7c88dad816cc7",
+   "date": "2026-08-28",
+   "subject": "fix(RunModuleScoring): preserve existing column names when adding cell cycle scores",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-modules.R::RunModuleScoring preserves existing metadata and names unnamed or repeated modules stably",
+   "reason": ""
+  },
+  {
+   "sha": "f17517c770345c003c105f9e37b13195ca07881e",
+   "date": "2026-08-28",
+   "subject": "fix(RunModuleScoring): handle unnamed gene sets and suppress warnings in tests",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "fix targets GSVA >= 2.0 named gene-set path in .RunModuleScoringMatrix; GSVA is not installed in the offline environment"
+  },
+  {
+   "sha": "55e4e26b7f38ebff174d82d81a22e4fe3ebfe646",
+   "date": "2026-08-28",
+   "subject": "fix(scrna-macros): specify assay parameter in SetAssayData call in EnsureSeuratScaleData function",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::EnsureSeuratScaleData merges missing rows without touching existing rows or metadata names",
+   "reason": ""
+  },
+  {
+   "sha": "cb97eadac0c94b3b68458686df785fe321787284",
+   "date": "2026-08-28",
+   "subject": "fix(ci): add github::sgsokol/Deriv@v4.2.0 to extra-packages in main.yml",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "CI workflow extra-packages update only"
+  },
+  {
+   "sha": "d0cbe01dbabd98f7227e61679d58a0721d39f213",
+   "date": "2026-08-28",
+   "subject": "fix(VizBulkDEGs): set center_zero to FALSE in feature_stat_plot",
+   "module": "R/rnaseq.R",
+   "kind": "code",
+   "test": null,
+   "reason": "plot style argument forwarded to scplotter internal .feature_stat_plot; rendering behavior not a pure data invariant"
+  },
+  {
+   "sha": "e32bc81f2e8bb8d2a6f5d8c5ff716e9d5a128a6a",
+   "date": "2026-08-28",
+   "subject": "fix(scps): use methods::is for GeneSetCollection checks in GS_PCA_Calculation and GS_Experssion_Calculation",
+   "module": "R/scps.R",
+   "kind": "code",
+   "test": null,
+   "reason": "requires Bioconductor package GSEABase (not installed) for GeneSetCollection checks"
+  },
+  {
+   "sha": "8cc2ec5cd2995b229f6231fe785363a9a8f3a70c",
+   "date": "2026-08-28",
+   "subject": "fix(RunModuleScoring): specify Seurat namespace for NormalizeData and add example output",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "Seurat namespace qualification on NormalizeData and example documentation only; no behavioural difference with Seurat imported"
+  },
+  {
+   "sha": "dfd77cd17dc96396512737041b4c49186a513aec",
+   "date": "2026-08-22",
+   "subject": "fix(LoadSeuratAndPerformQC): handle factor levels in metadata",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "LoadSeuratAndPerformQC file-loading pipeline needs on-disk 10X/H5/loom fixtures; factor-level metadata branch is not a standalone helper"
+  },
+  {
+   "sha": "93c0d5f9cf5213b7c685a36ef88049ad2d587108",
+   "date": "2026-08-19",
+   "subject": "fix(EnsureSeuratScaleData): handle cases with insufficient cells in SCT models to prevent crashes",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::EnsureSeuratScaleData merges missing rows without touching existing rows or metadata names",
+   "reason": ""
+  },
+  {
+   "sha": "031020050efff0472ec1d16dc82c328b946b8fdd",
+   "date": "2026-08-17",
+   "subject": "fix(EnsureSeuratScaleData): update documentation to clarify 'features' parameter as a character vector or list",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::EnsureSeuratScaleData merges missing rows without touching existing rows or metadata names",
+   "reason": ""
+  },
+  {
+   "sha": "265149e25ddf65152b2f98e0406091b77a49f600",
+   "date": "2026-08-17",
+   "subject": "fix(EnsureSeuratScaleData): improve handling of scale.data merging and missing features",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::EnsureSeuratScaleData merges missing rows without touching existing rows or metadata names",
+   "reason": ""
+  },
+  {
+   "sha": "ece03b7c237ae8ac9d7160748607c98b34e32739",
+   "date": "2026-08-17",
+   "subject": "fix(meta.yaml): specify minimum version for r-doubletfinder as >=2.0.6",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "conda recipe version constraint metadata only"
+  },
+  {
+   "sha": "1f96d683454bd744f62acf20a0964a45fc47dc47",
+   "date": "2026-08-17",
+   "subject": "fix(VizDEGs): replace deprecated parameters 'subset_by' and 'subset_as_facet' with 'each' and 'facet_each' in function and documentation",
+   "module": "R/scrna-viz.R",
+   "kind": "code",
+   "test": null,
+   "reason": "argument rename in VizDEGs plotting wrapper; rendering depends on scplotter and is not a pure data invariant"
+  },
+  {
+   "sha": "c7eff448414314902ebdf3c7b8bd00063513b52f",
+   "date": "2026-08-17",
+   "subject": "fix(EnsureSeuratScaleData): remove unused log parameter from function and documentation",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::EnsureSeuratScaleData merges missing rows without touching existing rows or metadata names",
+   "reason": ""
+  },
+  {
+   "sha": "75719fd78754804bf48ad4c014852fb41a224040",
+   "date": "2026-08-17",
+   "subject": "fix(read_write_table): update parameter inheritance and add coercion details for x",
+   "module": "R/misc.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-core.R::write_table/read_table round-trip preserves data, factor levels and literal names",
+   "reason": ""
+  },
+  {
+   "sha": "5e46310f2f9b660f1ceb9178b212671e12c223d8",
+   "date": "2026-08-17",
+   "subject": "fix(read_table): correct function call to do.call and remove unnecessary arguments",
+   "module": "R/misc.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-core.R::write_table/read_table round-trip preserves data, factor levels and literal names",
+   "reason": ""
+  },
+  {
+   "sha": "1a0d6a02262fb0bdd2de131741634b15a9a5264f",
+   "date": "2026-08-17",
+   "subject": "fix(read_write_table): use read.delim instead of read.table for read_table/write_table",
+   "module": "R/misc.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-core.R::write_table/read_table round-trip preserves data, factor levels and literal names",
+   "reason": ""
+  },
+  {
+   "sha": "171fee3c73ed28dde9a257c1387ee1f841ba8d34",
+   "date": "2026-07-22",
+   "subject": "fix: support .Rds file when an RDS file is involved",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::ConvertAnnDataToSeurat accepts .Rds and other documented outfile extensions",
+   "reason": ""
+  },
+  {
+   "sha": "82f3c85a87ccd415fc11ce4967a379ab0b9eadef",
+   "date": "2026-07-22",
+   "subject": "fix(ConvertSeuratToAnnData): add null check for active_ident before creating attribute",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "null active_ident attribute branch inside Seurat-to-AnnData HDF5 conversion; needs full conversion fixture"
+  },
+  {
+   "sha": "9d5cf0e3b6d91dc283430c1333159e5985bd54a0",
+   "date": "2026-07-20",
+   "subject": "fix(.Rbuildignore): add pattern to ignore .qs files",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "build-ignore configuration only (.qs pattern)"
+  },
+  {
+   "sha": "70fb511657543d94fc99895df7467722f4fe6944",
+   "date": "2026-07-07",
+   "subject": "fix(RunSeuratDoubletDetection): add JoinLayers import and usage in RunSeuratMap2Ref function",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "RunSeuratMap2Ref mapping pipeline needs DoubletFinder/reference fixtures and heavy integration; no standalone helper"
+  },
+  {
+   "sha": "90405a17b86b3fae6fe6b73a271d9e1803362126",
+   "date": "2026-07-07",
+   "subject": "fix(RunSeuratMap2Ref): correct refdata check in RunSeuratMap2Ref function",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "RunSeuratMap2Ref mapping pipeline needs reference/query datasets and runs heavy integration"
+  },
+  {
+   "sha": "7a2935049b6b37a4c1f4456f8ba7963178b17f55",
+   "date": "2026-07-05",
+   "subject": "fix(conda): add bioconductor-data-packages to requirements (0.4.2-2)",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "conda recipe metadata only"
+  },
+  {
+   "sha": "cc3d99023c43767d3c20b6337be0b218a104d243",
+   "date": "2026-07-05",
+   "subject": "fix(list_to_h5group): add other assays to layers",
+   "module": "R/seurat-disk-patch.R",
+   "kind": "code",
+   "test": null,
+   "reason": "operates on live HDF5 group handles written by SeuratDisk assay layout; requires full HDF5 assay fixture rather than base-R generator"
+  },
+  {
+   "sha": "83ef6d97ca2a7566923e7d0f46936ca1492ea252",
+   "date": "2026-07-05",
+   "subject": "fix(list_to_h5group): improve dimension retrieval for H5D and H5Group objects",
+   "module": "R/seurat-disk-patch.R",
+   "kind": "code",
+   "test": null,
+   "reason": "HDF5 dimension inspection on live H5D/H5Group handles produced by SeuratDisk conversion"
+  },
+  {
+   "sha": "1da3109de176d8b85ff66c8f06aa8e1f8552bbf7",
+   "date": "2026-07-05",
+   "subject": "fix(ConvertAnnDataToSeurat): enable monkey patching for AssembleAssay function",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "namespace monkey-patch wiring for SeuratDisk AssembleAssay exercised only during full h5ad conversion"
+  },
+  {
+   "sha": "f10fc4efe57a5938017386238c242e5473a4b924",
+   "date": "2026-07-04",
+   "subject": "fix(ConvertAnnDataToSeurat): handle null assay and ident attributes when converting h5ad files",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "requires h5ad input fixture with null assay/ident attributes to exercise full HDF5 conversion path"
+  },
+  {
+   "sha": "6a631e739e3ccf84288e57a3335d894b707b08a6",
+   "date": "2026-06-07",
+   "subject": "fix(ConvertSeuratToAnnData): handle empty meta.features in Assay5 conversion",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "Assay5 to h5ad conversion with empty meta.features needs binary HDF5 conversion fixture"
+  },
+  {
+   "sha": "6d8cdf109c3ea2780c70db565e3a0a8dbca1e38b",
+   "date": "2026-05-12",
+   "subject": "fix(scrna): cast assays to Assay5 for Seurat v5",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "Seurat v5 Assay5 casting inside Seurat/h5ad interop conversion; requires full conversion fixture"
+  },
+  {
+   "sha": "0373fd37b5c985a4a4f976125b96b4e3e438fa61",
+   "date": "2026-05-12",
+   "subject": "fix(seurat-disk-patch): fixed dimension check in h5group_to_list",
+   "module": "R/seurat-disk-patch.R",
+   "kind": "code",
+   "test": null,
+   "reason": "h5group_to_list dimension check operates on live HDF5 group handles from SeuratDisk conversion"
+  },
+  {
+   "sha": "76e922248ee9d2ead1a6c9d83c692ada283d0d0b",
+   "date": "2026-04-27",
+   "subject": "fix: add .vscode to .Rbuildignore to exclude Visual Studio Code settings",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "build-ignore configuration only (.vscode pattern)"
+  },
+  {
+   "sha": "d5e7d6abdf3fe47bc7cbccf6cacc36e500489c0b",
+   "date": "2026-04-27",
+   "subject": "fix: replace captureOutput with utils::capture.output in .sig_str function for consistency",
+   "module": "R/caching.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-core.R::Cache signatures are deterministic and injective and caches round-trip data",
+   "reason": ""
+  },
+  {
+   "sha": "438623ff08ada3b01bea2d1f0926b7d878255633",
+   "date": "2026-04-27",
+   "subject": "fix: remove namespace from captureOutput in .sig_str function for improved readability",
+   "module": "R/caching.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-core.R::Cache signatures are deterministic and injective and caches round-trip data",
+   "reason": ""
+  },
+  {
+   "sha": "334312b3bf868975a6b9880200c1549d95bf186d",
+   "date": "2026-04-26",
+   "subject": "fix: enhance .sig_str function to handle empty lists and improve name handling for list elements",
+   "module": "R/caching.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-core.R::Cache signatures are deterministic and injective and caches round-trip data",
+   "reason": ""
+  },
+  {
+   "sha": "4c4f5d1039b3c369e6c18105a57284aaf116723e",
+   "date": "2026-04-26",
+   "subject": "fix: update .sig_str function to include .level parameter for recursive indentation tracking",
+   "module": "R/caching.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-core.R::Cache signatures are deterministic and injective and caches round-trip data",
+   "reason": ""
+  },
+  {
+   "sha": "a29eaf3860d156e25d137551f58927836a757490",
+   "date": "2026-04-25",
+   "subject": "fix: update .sig_str function to use 'wrap' for strict.width parameter",
+   "module": "R/caching.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-core.R::Cache signatures are deterministic and injective and caches round-trip data",
+   "reason": ""
+  },
+  {
+   "sha": "203533b3a8e5e9d1f6d6bae00d2172d8888ec3b3",
+   "date": "2026-04-25",
+   "subject": "fix: update .sig_str function to improve object string representation for caching",
+   "module": "R/caching.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-core.R::Cache signatures are deterministic and injective and caches round-trip data",
+   "reason": ""
+  },
+  {
+   "sha": "d0c202feb273f67c4f8b6c2c6d3520a3e5c3114a",
+   "date": "2026-04-25",
+   "subject": "fix: include assay parameter in cache for RunSeuratDEAnalysis function",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::RunSeuratDEAnalysis cache separates results computed on different assays",
+   "reason": ""
+  },
+  {
+   "sha": "888e6bac6db77580352c4ed29176561f5edcf5bc",
+   "date": "2026-04-25",
+   "subject": "fix: update digest calls to use .sig_str for improved signature generation",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-core.R::Cache signatures are deterministic and injective and caches round-trip data",
+   "reason": ""
+  },
+  {
+   "sha": "920ce022244f488d6140562cf2f2f8434af6b43d",
+   "date": "2026-04-25",
+   "subject": "fix(Cache): update signature generation description to reflect serialization",
+   "module": "R/caching.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-core.R::Cache signatures are deterministic and injective and caches round-trip data",
+   "reason": ""
+  },
+  {
+   "sha": "1bec16e675e760fc467d5628dd62c54f59a25e87",
+   "date": "2026-04-24",
+   "subject": "fix(onAttach): ensure SeuratDisk namespace is available before proceeding",
+   "module": "R/zzz.R",
+   "kind": "code",
+   "test": null,
+   "reason": ".onAttach package hook guarding optional SeuratDisk namespace; not safely testable in-process without attach/detach side effects"
+  },
+  {
+   "sha": "4eecd8737c548839e3f9e79d2db62a791409265b",
+   "date": "2026-04-24",
+   "subject": "fix(WriteH5Group.Seurat): enhance handling of extended slots for non-Assay objects",
+   "module": "R/seurat-disk-patch.R",
+   "kind": "code",
+   "test": null,
+   "reason": "WriteH5Group.Seurat extended-slot handling operates on live HDF5 group handles of SeuratDisk"
+  },
+  {
+   "sha": "f714c92ddaf15239578f671dd90a009557df78f0",
+   "date": "2026-04-23",
+   "subject": "fix: enhance handling of H5Group objects in h5group_to_list and related functions",
+   "module": "R/seurat-disk-patch.R",
+   "kind": "code",
+   "test": null,
+   "reason": "h5group_to_list handles live HDF5 group objects created by SeuratDisk"
+  },
+  {
+   "sha": "cb4def60e99f572b5c60784cff03a47ce4f25dd4",
+   "date": "2026-04-23",
+   "subject": "fix: update methods for SeuratDisk compatibility and add error handling in .onAttach",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "SeuratDisk compatibility methods and .onAttach error handling; attach-hook side effects not isolated"
+  },
+  {
+   "sha": "51baa23c33efa212e94d7b3110bcc996f0580ec6",
+   "date": "2026-04-23",
+   "subject": "fix(RunSeuratMap2Ref): correctly set default dimension reduction using namespace function",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "RunSeuratMap2Ref requires full reference mapping pipeline (anchors, transfer, integration)"
+  },
+  {
+   "sha": "109574bf64a843b8d4efcded704c9bdb38e84e0d",
+   "date": "2026-04-23",
+   "subject": "fix(RunSeuratMap2Ref): fix default dimension reduction setting for query",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "RunSeuratMap2Ref requires full reference mapping pipeline (anchors, transfer, integration)"
+  },
+  {
+   "sha": "22489ad1188d95cc1887c072a9e441c56d688f48",
+   "date": "2026-04-09",
+   "subject": "fix(RunSeuratMap2Ref): ensure normalization targets RNA assay when default is SCT",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "RunSeuratMap2Ref normalization path requires full mapping pipeline and SCT reference object"
+  },
+  {
+   "sha": "fc8d166fbeaa1a12ea67f9d6cd8e763af9ee1e80",
+   "date": "2026-04-09",
+   "subject": "fix(VizGSEA): add error handling for no significant pathways found",
+   "module": "R/gsea.R",
+   "kind": "code",
+   "test": null,
+   "reason": "VizGSEA plotting path depends on GSEA result object and plotthis schema; no pure data invariant"
+  },
+  {
+   "sha": "98ca3c6495eed50a684ffa4783942f1cb97aad3d",
+   "date": "2026-04-07",
+   "subject": "fix(case_info): refactor prefix generation to use rlang::exec for improved flexibility",
+   "module": "R/casing.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-core.R::case_info builds sectioned prefixes with hyphen slugs and creates targets",
+   "reason": ""
+  },
+  {
+   "sha": "5f9b84e640a9d9101aca85f04db42b706d024426",
+   "date": "2026-04-07",
+   "subject": "fix(case_info): update prefix generation to use hyphen for section slugs",
+   "module": "R/casing.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-core.R::case_info builds sectioned prefixes with hyphen slugs and creates targets",
+   "reason": ""
+  },
+  {
+   "sha": "aeac6fdb8a4595925268988c50aec7d84329d79c",
+   "date": "2026-04-07",
+   "subject": "fix(RunSeuratMap2Ref): fix FindTransferAnchors with reduction = 'cca'",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "RunSeuratMap2Ref FindTransferAnchors path requires full reference mapping datasets and integration"
+  },
+  {
+   "sha": "990cfa6839ba1a2f7298938b2939cb4ee279c07e",
+   "date": "2026-03-10",
+   "subject": "fix(RunSeuratDEAnalysis): enhance error handling for missing identities in the object (which can be subsetted)",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::RunSeuratDEAnalysis missing identities warn and return an empty result or error",
+   "reason": ""
+  },
+  {
+   "sha": "3ba941e7495a7a06e77b8b1727cc3aea9d7c72a8",
+   "date": "2026-02-27",
+   "subject": "fix(RunSeuratUMAP): set default metric to correlation for umap-learn method",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::RunSeuratUMAP forwards and records the resolved reduction and umap-learn metric",
+   "reason": ""
+  },
+  {
+   "sha": "c034ec48e94c03cd5e4a90aa612735598317f2d2",
+   "date": "2026-02-25",
+   "subject": "fix(LoadSeuratAndPerformQC): fix cell_meta object not found for loom or h5 input",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "LoadSeuratAndPerformQC cell_meta handling requires on-disk loom/h5 input fixtures"
+  },
+  {
+   "sha": "8c11abc388cd9b78874474d4b2eac7de56057806",
+   "date": "2026-01-24",
+   "subject": "fix(RunSeurat*): replace dot notation with bracket notation for reduction assignment",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::RunSeuratUMAP forwards and records the resolved reduction and umap-learn metric",
+   "reason": ""
+  },
+  {
+   "sha": "9c22070f01d8c5e5e2e448c1b99da30dadc802a6",
+   "date": "2026-01-24",
+   "subject": "fix(RunSeuratSubClustering): prioritize integrated_new_reduction in UMAP reduction assignment",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "RunSeuratSubClustering requires full subset PCA/neighbor/cluster pipeline over >=10 cells"
+  },
+  {
+   "sha": "d46e3ace497209f051a3305fc97c2d6830c03f6d",
+   "date": "2026-01-22",
+   "subject": "fix(RunSeuratUMAP): prioritize integrated_new_reduction in UMAP reduction assignment",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::RunSeuratUMAP forwards and records the resolved reduction and umap-learn metric",
+   "reason": ""
+  },
+  {
+   "sha": "1e3eaf91b7db3a46bd1218acabe85a8a73cffd2b",
+   "date": "2026-01-17",
+   "subject": "fix(RunSeuratDEAnalysis): correct order of identifiers in group_by assignment",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::RunSeuratDEAnalysis missing identities warn and return an empty result or error",
+   "reason": ""
+  },
+  {
+   "sha": "de4e80b8b8973f227a733397a9aecd89d0ec3282",
+   "date": "2026-01-17",
+   "subject": "fix(RunSeuratDEAnalysis): improve handling of factor levels in group_by parameter",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::RunSeuratDEAnalysis missing identities warn and return an empty result or error",
+   "reason": ""
+  },
+  {
+   "sha": "bc3d343667610a0140e3dd807694a01220351399",
+   "date": "2026-01-16",
+   "subject": "fix(RunSeuratSubClustering): enhance resolution handling in clustering process",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::.expand_number, .expand_findclusters_resolution and .recode_clusters preserve ordering",
+   "reason": ""
+  },
+  {
+   "sha": "17659a94ff30819cdbd2f6537b91f338c8533211",
+   "date": "2026-01-16",
+   "subject": "fix(RunSeuratClustering): fix multiple resolution handling in clustering process",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::.expand_number, .expand_findclusters_resolution and .recode_clusters preserve ordering",
+   "reason": ""
+  },
+  {
+   "sha": "6e2ffff1109035e620244860293b2b5948c57ec0",
+   "date": "2026-01-07",
+   "subject": "fix(WriteH5Group): implement patch for Assay objects to resolve compatibility issue with SeuratObject 5.3.0",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "WriteH5Group.Seurat patch for Assay objects with SeuratObject 5.3.0 requires live HDF5 group handles from SeuratDisk conversion"
+  },
+  {
+   "sha": "94e1245c43ab7eaa3c97b0e39f6e74563ba6ccf2",
+   "date": "2026-01-07",
+   "subject": "fix(WriteH5Group): add method for Assay objects to resolve compatibility issue with SeuratObject 5.3.0",
+   "module": "R/seurat-disk-patch.R",
+   "kind": "code",
+   "test": null,
+   "reason": "WriteH5Group Assay method for SeuratObject 5.3.0 compatibility operates on live HDF5 group handles"
+  },
+  {
+   "sha": "3b693925f9b5d9afb391e9c6ac1a7f3e0f063e9e",
+   "date": "2025-12-16",
+   "subject": "fix(RunSeuratDEAnalysis): handle +Inf/-Inf values in avg_log2FC to make visualization works",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::RunSeuratDEAnalysis replaces infinite avg_log2FC with finite sentinels",
+   "reason": ""
+  },
+  {
+   "sha": "abefc4fa759d0b324ff32c526367825251355e99",
+   "date": "2025-12-05",
+   "subject": "fix(GetIdentityColumn): enhance candidate selection logic for identity column",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::GetIdentityColumn picks the shortest/keyword candidate and return_all returns all matches",
+   "reason": ""
+  },
+  {
+   "sha": "15594c82cb6c9a7c43f9b009752cae8e98b1ff66",
+   "date": "2025-12-03",
+   "subject": "fix(RunSeuratUMAP): update example to assign result of RunSeuratClustering to obj",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "documentation/example-only change updating RunSeuratUMAP example and Rd"
+  },
+  {
+   "sha": "c567355a3393470ff08603ff18e87c8adbd8075b",
+   "date": "2025-12-03",
+   "subject": "fix(RunSeuratUMAP): enhance feature handling by treating numeric input as feature count",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::RunSeuratUMAP forwards and records the resolved reduction and umap-learn metric",
+   "reason": ""
+  },
+  {
+   "sha": "01c8ac119c9f40f977b2d306c698142b32c38143",
+   "date": "2025-12-02",
+   "subject": "fix(RunSeuratUMAP): adjust dims calculation to consider cell count for better handling",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::RunSeuratUMAP forwards and records the resolved reduction and umap-learn metric",
+   "reason": ""
+  },
+  {
+   "sha": "58a8a4b05c8631481fbb8d411bb8c9003f9ed9d5",
+   "date": "2025-12-02",
+   "subject": "fix(RunSeuratUMAP): avoid changing of identity when using features for RunUMAP",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::RunSeuratUMAP forwards and records the resolved reduction and umap-learn metric",
+   "reason": ""
+  },
+  {
+   "sha": "4f5afa280b3c33a808d56d9db7c1a233f2465d0c",
+   "date": "2025-12-02",
+   "subject": "fix: update RunUMAPArgs to use the correct reduction and improve dims handling",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::RunSeuratUMAP forwards and records the resolved reduction and umap-learn metric",
+   "reason": ""
+  },
+  {
+   "sha": "7427331767179ea444a74ccc1770f258f3605272",
+   "date": "2025-12-02",
+   "subject": "fix: improve system fonts handling in .onAttach function",
+   "module": "R/zzz.R",
+   "kind": "code",
+   "test": null,
+   "reason": "system-font handling inside .onAttach package hook; not safely testable in-process"
+  },
+  {
+   "sha": "d5c30fd1dbc9e64973b1341feaa7546928d0f37b",
+   "date": "2025-12-01",
+   "subject": "fix: make sure RNA assay always got converted in ConvertSeuratToAnnData",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "RNA assay conversion inside Seurat-to-AnnData HDF5 conversion requires full conversion fixture"
+  },
+  {
+   "sha": "de34f866646179ae1e4998b5171ff76c47c73cdc",
+   "date": "2025-11-25",
+   "subject": "fix(ConvertSeuratToAnnData): update to save active identity and assay attributes",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "active identity/assay attribute round-trip requires full Seurat-to-AnnData h5ad conversion fixture"
+  },
+  {
+   "sha": "7f49d162a6fef18af9fe95878e82aebe4ff392b7",
+   "date": "2025-11-25",
+   "subject": "fix(require_package): update import command to use importlib.metadata for package checking",
+   "module": "R/misc.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-core.R::require_package uses Python distribution metadata for installed packages",
+   "reason": ""
+  },
+  {
+   "sha": "28f9c39c9a043fd55a3eb901242dff1f9c4f4fd0",
+   "date": "2025-11-25",
+   "subject": "fix(RunSeuratDEAnalysis): enhance error handling for ident_1 and ident_2 with warnings and empty result return",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::RunSeuratDEAnalysis missing identities warn and return an empty result or error",
+   "reason": ""
+  },
+  {
+   "sha": "e99435995a415c75aca5111a5fee139283dc50ab",
+   "date": "2025-11-14",
+   "subject": "fix(RunSeuratDEAnalysis): improve error handling by returning empty data frame on logic error and adding traceback on stop",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::RunSeuratDEAnalysis missing identities warn and return an empty result or error",
+   "reason": ""
+  },
+  {
+   "sha": "f2da3ccbc0e85c0ff2e6c91b0d825fa641a10278",
+   "date": "2025-11-10",
+   "subject": "fix(seurat-disk-patch): add PadMatrix function import in list_to_h5group",
+   "module": "R/seurat-disk-patch.R",
+   "kind": "code",
+   "test": null,
+   "reason": "PadMatrix namespace import inside list_to_h5group HDF5 writer; requires live SeuratDisk HDF5 conversion"
+  },
+  {
+   "sha": "c2c9e1270cd79961641a5696b038dbb2d674f910",
+   "date": "2025-11-09",
+   "subject": "fix(ConvertSeuratToAnnData): add monkey patch for H5SeuratToH5AD function to make sure feature names attached to raw",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "H5SeuratToH5AD monkey patch for raw feature names requires full HDF5 conversion fixture"
+  },
+  {
+   "sha": "5c991c4f687bb75862666c1deebcbada5fd172c4",
+   "date": "2025-11-09",
+   "subject": "fix(ConvertSeuratToAnnData): handle default assay assignment when input is a file",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "default assay assignment for file input inside ConvertSeuratToAnnData conversion path"
+  },
+  {
+   "sha": "a008cf914685c8701c4a8bd8487b5fae253002e1",
+   "date": "2025-11-08",
+   "subject": "fix(RunSeuratClustering): remove redundant assignment of cluster name and update identity assignment",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "RunSeuratClustering cluster metadata naming inside full PCA/neighbors/FindClusters pipeline"
+  },
+  {
+   "sha": "c3ec975c38b6694b48697df7f6d9a2c3017ead5b",
+   "date": "2025-11-08",
+   "subject": "fix(RunSeuratSubClustering): remove redundant assignment of cluster name and update identity assignment",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "RunSeuratSubClustering cluster metadata naming inside full subset clustering pipeline"
+  },
+  {
+   "sha": "90fe272b84e450199f25ffa744b60a7be03b99d1",
+   "date": "2025-11-08",
+   "subject": "fix(RunSeuratSubClustering): ensure correct cluster name assignment and remove redundant recoding",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "RunSeuratSubClustering cluster metadata naming inside full subset clustering pipeline"
+  },
+  {
+   "sha": "a11037a4e61a68713e2a57f560cf47412ee91030",
+   "date": "2025-11-08",
+   "subject": "fix(RunSeuratClustering): enforce single cluster name for FindClustersArgs and update identity assignment",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "RunSeuratClustering multiple cluster.name validation occurs inside full clustering pipeline after neighbors step"
+  },
+  {
+   "sha": "71e90a6866fb375637850500f41901f3d5fd3d91",
+   "date": "2025-11-08",
+   "subject": "fix(GetIdentityColumn): return the shortest matching column name if multiple candidates are found",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::GetIdentityColumn picks the shortest/keyword candidate and return_all returns all matches",
+   "reason": ""
+  },
+  {
+   "sha": "e77f59b1e104f595ba2b3f44b0eff077aed658c9",
+   "date": "2025-11-07",
+   "subject": "fix(RunSeuratDEAnalysis): improve error handling in differential expression analysis to avoid entire result to be empty if one group fails when ident_1 is NULL",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::RunSeuratDEAnalysis missing identities warn and return an empty result or error",
+   "reason": ""
+  },
+  {
+   "sha": "fbabff8392c3855bb3660dbed668a7780371e21f",
+   "date": "2025-11-06",
+   "subject": "fix(ConvertSeuratToAnnData): fix issue while converting when default assay is not RNA",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "default non-RNA assay handling inside Seurat-to-AnnData conversion requires full conversion fixture"
+  },
+  {
+   "sha": "10decb1023f7d44739aa6611ed4edb28d289d265",
+   "date": "2025-11-05",
+   "subject": "fix(ConvertSeuratToAnnData): handle NA values in obs/categories during conversion to AnnData",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "NA values in obs categories handling inside Seurat-to-AnnData HDF5 conversion"
+  },
+  {
+   "sha": "0d0539af3b24ae4a852a2e680448ff176e29e016",
+   "date": "2025-11-03",
+   "subject": "fix: fix obtaining all identities when subset is provided for RunSeuratDEAnalysis",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::RunSeuratDEAnalysis missing identities warn and return an empty result or error",
+   "reason": ""
+  },
+  {
+   "sha": "5adb9cc36f3b02af8bb914ac40814efb5210ff40",
+   "date": "2025-10-24",
+   "subject": "fix: try `recorrect_umi = FALSE` for RunSeuratDEAnalysis even when error is FALSE",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::RunSeuratDEAnalysis missing identities warn and return an empty result or error",
+   "reason": ""
+  },
+  {
+   "sha": "958ff4c691d3ec8f9bf9c699c610cd6b71e427ae",
+   "date": "2025-10-21",
+   "subject": "fix: correct variable name in error message for LoadSeuratSample",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::.load_expression_data reports the sample and missing path",
+   "reason": ""
+  },
+  {
+   "sha": "04d63f6a80f31bfad06a013ec30c6c4340fc5460",
+   "date": "2025-08-12",
+   "subject": "fix(ConvertSeuratToAnnData): empty `@commands` to fix conversion failure sometimes",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "clearing @commands before Seurat-to-AnnData conversion; requires full conversion failure fixture"
+  },
+  {
+   "sha": "b68cf2b706dd5e84004ec31bfc36afc50cb0b2df",
+   "date": "2025-07-26",
+   "subject": "fix(VizGSEA): fix examples for VizGSEA",
+   "module": "R/gsea.R",
+   "kind": "code",
+   "test": null,
+   "reason": "documentation/example-only change fixing VizGSEA examples and Rd"
+  },
+  {
+   "sha": "ef3a0957a91aae7be7892185c7d0ffe4717f0f91",
+   "date": "2025-07-22",
+   "subject": "fix(ConvertSeuratToAnnData): close all HDF5 files properly",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "closing HDF5 file handles inside Seurat-to-AnnData conversion; requires binary conversion fixture"
+  },
+  {
+   "sha": "a2d9a1a6e57bf57219db34392231346ab0764010",
+   "date": "2025-07-21",
+   "subject": "fix(ConvertAnnDataToSeurat): ignore some cases when writing to misc",
+   "module": "R/seurat-disk-patch.R",
+   "kind": "code",
+   "test": null,
+   "reason": "misc-slot write filtering inside SeuratDisk h5ad conversion patch; requires live HDF5 conversion"
+  },
+  {
+   "sha": "cb32c1c56d69a512c3a47c419bb61f8d3af619ea",
+   "date": "2025-07-21",
+   "subject": "fix: update getFromNamespace parameters for consistency",
+   "module": "R/seurat-disk-patch.R",
+   "kind": "code",
+   "test": null,
+   "reason": "getFromNamespace argument consistency inside SeuratDisk patch helper; no standalone invariant"
+  },
+  {
+   "sha": "7c14168e5e55fd548b927603ff90d353d60f2769",
+   "date": "2025-07-03",
+   "subject": "fix(VizDEGs): adopt group as rows_split_by in 'dot' plot",
+   "module": "R/scrna-viz.R",
+   "kind": "code",
+   "test": null,
+   "reason": "VizDEGs dot-plot rows_split_by visual option; rendering via scplotter not a data invariant"
+  },
+  {
+   "sha": "da3fb7c03ee778accdd748c76e22f07c40577aca",
+   "date": "2025-07-03",
+   "subject": "fix(VizDEGs): fix visualize degs with heatmap",
+   "module": "R/scrna-viz.R",
+   "kind": "code",
+   "test": null,
+   "reason": "VizDEGs heatmap visualization requires scplotter rendering and Seurat expression fixture"
+  },
+  {
+   "sha": "fee81182d34c7a647bd5e05a843d18c9d929d7a4",
+   "date": "2025-06-23",
+   "subject": "fix(.AssembleAssay): improve handling of layer features and update rownames assignment",
+   "module": "R/seurat-disk-patch.R",
+   "kind": "code",
+   "test": null,
+   "reason": "AssembleAssay layer-feature/rownames handling in HDF5 AnnData assembly path"
+  },
+  {
+   "sha": "9dbfabfa5eabdad76a8bf1920ddf50cf78ed18b8",
+   "date": "2025-06-23",
+   "subject": "fix(.AssembleAssay): handle layer features when initializing counts and data",
+   "module": "R/seurat-disk-patch.R",
+   "kind": "code",
+   "test": null,
+   "reason": "AssembleAssay layer-feature handling in HDF5 AnnData assembly path"
+  },
+  {
+   "sha": "9b922afa505ca5d379d3e23d4131580748c16de7",
+   "date": "2025-06-23",
+   "subject": "fix(list_to_h5group): improve error handling when creating attributes",
+   "module": "R/h5ad_to_h5seurat.R",
+   "kind": "code",
+   "test": null,
+   "reason": "list_to_h5group attribute creation error handling on live HDF5 group handles"
+  },
+  {
+   "sha": "0533534443e59fb80ef01e7132aaa55a15dd1686",
+   "date": "2025-06-23",
+   "subject": "fix(list_to_h5group): update attribute assignment to use create_attr method",
+   "module": "R/h5ad_to_h5seurat.R",
+   "kind": "code",
+   "test": null,
+   "reason": "list_to_h5group create_attr HDF5 attribute assignment on live group handles"
+  },
+  {
+   "sha": "1bf7184a3f9619830435d94b105e51ce98f36bd3",
+   "date": "2025-06-21",
+   "subject": "fix(ConvertAnnDataToSeurat): enhance handling of categorical data during conversion",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "categorical data resnapshot handling during SeuratDisk h5ad conversion requires HDF5 fixture"
+  },
+  {
+   "sha": "b2bb6d6cd980fb5c2b7f4d22984de592c45e123e",
+   "date": "2025-06-20",
+   "subject": "fix: fix subset not working with is.na for ConvertSeuratToAnndata",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "subset/is.na handling inside Seurat-to-AnnData conversion requires full conversion fixture"
+  },
+  {
+   "sha": "d86449ed10371e6ffb1f2536ebb0bd95f996cc12",
+   "date": "2025-06-03",
+   "subject": "fix(RunSeuratClustering): implement resolution expansion for FindClusters",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::.expand_number, .expand_findclusters_resolution and .recode_clusters preserve ordering",
+   "reason": ""
+  },
+  {
+   "sha": "b7cb773f88d777d16a31e95d6e1eabe9db3ff1b4",
+   "date": "2025-06-02",
+   "subject": "fix(RunSeuratClustering): update cluster name assignment to use resolution from FindClustersArgs",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "RunSeuratClustering cluster-name assignment inside full FindClusters pipeline"
+  },
+  {
+   "sha": "605cceb851cacd15b814abde9c290e6c51c6006a",
+   "date": "2025-05-25",
+   "subject": "fix(ScRepSubset): update filter method to use tidyseurat instead of subset",
+   "module": "R/sctcr-marcos.R",
+   "kind": "code",
+   "test": null,
+   "reason": "ScRepSubset filtering requires tidyseurat/screp S4 object fixture and package-specific subsetting semantics"
+  },
+  {
+   "sha": "ac6b53f64aad31ac9edad8fb2fe91a93e35cc71d",
+   "date": "2025-05-23",
+   "subject": "fix(RunSeuratMap2Ref): fix mclapply returns gc instead seurat object",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "RunSeuratMap2Ref parallel mclapply result collection inside full reference mapping pipeline"
+  },
+  {
+   "sha": "4c7009e01bf085ecb09230e0c9e592aac58cf6c0",
+   "date": "2025-05-23",
+   "subject": "fix(RunSeuratClustering): use ncells variable for dimension calculations in PCA and UMAP",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "RunSeuratClustering ncells dimension calculations inside full clustering pipeline"
+  },
+  {
+   "sha": "34c190be2be41f6d007a791994840b24a272ef5e",
+   "date": "2025-05-23",
+   "subject": "fix(scrna-macros): ensure object is passed correctly to functions and clean up arguments",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "broad internal argument cleanup across Seurat helper calls; no isolated invariant"
+  },
+  {
+   "sha": "f127e51b9b010ebebcc0da7659d7275030d4c209",
+   "date": "2025-05-17",
+   "subject": "fix(RunGSEA): convert leadingEdge genes to string for compatibility with saving",
+   "module": "R/gsea.R",
+   "kind": "code",
+   "test": null,
+   "reason": "target function RunGSEA was removed/refactored out of the current package; no current API surface"
+  },
+  {
+   "sha": "3c2353ebca38316c6f5a942fd538145200afcdd0",
+   "date": "2025-04-22",
+   "subject": "fix: update identity comparison logic in VizSeuratMap2Ref function",
+   "module": "R/scrna-viz.R",
+   "kind": "code",
+   "test": null,
+   "reason": "VizSeuratMap2Ref identity comparison inside reference-mapping visualization requiring mapping results"
+  },
+  {
+   "sha": "e2ac9b20a2521398b2bebd28f486ff8590640ac6",
+   "date": "2025-04-22",
+   "subject": "fix: correct regex usage for reduction parameter in VizSeuratMap2Ref function",
+   "module": "R/scrna-viz.R",
+   "kind": "code",
+   "test": null,
+   "reason": "VizSeuratMap2Ref reduction regex handling inside reference-mapping visualization with plotly/scplotter"
+  },
+  {
+   "sha": "98bb602ea5ffea499778117836544a951e6c40a3",
+   "date": "2025-04-21",
+   "subject": "fix: add time.stamp parameter to AddSeuratCommand and ensure consistent timestamp usage in FinishSeuratQC",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::AddSeuratCommand records the exact name, params, call string, assay and timestamp",
+   "reason": ""
+  },
+  {
+   "sha": "f2620616a60052824e0eb1c048277bcfc578f38c",
+   "date": "2025-04-18",
+   "subject": "fix(scrna): correct cache saving reference in RunSeuratMap2Ref function",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "RunSeuratMap2Ref cache saving reference inside full reference mapping pipeline"
+  },
+  {
+   "sha": "72179c98421652dc6013be1f9b3006e99eb526fa",
+   "date": "2025-04-15",
+   "subject": "fix(scrna): correct gene exclusion logic in PerformGeneQC function",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "PerformGeneQC gene exclusion logic operates inside LoadSeuratAndPerformQC QC workflow with gene_qc env config"
+  },
+  {
+   "sha": "624aaaf56bcacd6b59dc17b8b8be4dd45a29770f",
+   "date": "2025-04-15",
+   "subject": "fix(scrna): simplify gene QC condition in LoadSeuratAndPerformQC function",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "LoadSeuratAndPerformQC gene QC condition inside full sample-loading/QC pipeline"
+  },
+  {
+   "sha": "31d079f24132c0b259ea3ee66ec163bb57543f11",
+   "date": "2025-04-14",
+   "subject": "fix(scrna-viz): adjust RidgePlot function to allow free x-axis scales in cell QC visualization",
+   "module": "R/scrna-viz.R",
+   "kind": "code",
+   "test": null,
+   "reason": "RidgePlot free x-axis scale plotting option requires ggplot rendering"
+  },
+  {
+   "sha": "9a752de42a6816ce66a9c6e552e4b56e48bdbd7b",
+   "date": "2025-04-14",
+   "subject": "fix(scrna-viz): reverse factor levels for QC status in cell QC visualization",
+   "module": "R/scrna-viz.R",
+   "kind": "code",
+   "test": null,
+   "reason": "QC status factor level reversal inside cell QC plotting requires ggplot rendering"
+  },
+  {
+   "sha": "2b7cc566234b6d94e8a08864a8ac2e1cbd323e75",
+   "date": "2025-04-14",
+   "subject": "fix(save_to_cache): ensure cache directory is created before saving cached data",
+   "module": "R/caching.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-core.R::Cache signatures are deterministic and injective and caches round-trip data",
+   "reason": ""
+  },
+  {
+   "sha": "7399c6733d233123dd0c20547329a010ee8e4f08",
+   "date": "2025-03-18",
+   "subject": "fix: correct casing of SeuratDisk in DESCRIPTION file",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "DESCRIPTION metadata casing only (SeuratDisk)"
+  },
+  {
+   "sha": "477056d03c96cdcb3dcd74ecbf7b778c765f4f89",
+   "date": "2025-01-25",
+   "subject": "fix(RunSeuratDEAnalysis): try recorrect_umi = FALSE when failure persists",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-scrna.R::RunSeuratDEAnalysis missing identities warn and return an empty result or error",
+   "reason": ""
+  },
+  {
+   "sha": "f67406675365ec434dbc0e9cbef29df356ece1ec",
+   "date": "2024-12-31",
+   "subject": "fix: correct assignment operator in LoadSeuratAndPerformQC function",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "assignment operator fix inside LoadSeuratAndPerformQC full QC pipeline"
+  },
+  {
+   "sha": "b3d4c11d4e6988b3c8d6a97962642ca3aee873b9",
+   "date": "2024-12-31",
+   "subject": "fix: update DESCRIPTION and NAMESPACE to reflect changes in package dependencies and imports",
+   "module": "R/gsea.R",
+   "kind": "code",
+   "test": null,
+   "reason": "dependency/NAMESPACE declaration updates plus imports; no isolated behavioural invariant"
+  },
+  {
+   "sha": "ab7644dc12cbf94526828e223129e57390fe313f",
+   "date": "2024-12-31",
+   "subject": "fix: export LoadSeuratAndPerformQC function for external use",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "NAMESPACE export only (LoadSeuratAndPerformQC)"
+  },
+  {
+   "sha": "aec6d271603c8801a2a4a51d6bc43fbcf10a09e7",
+   "date": "2024-12-31",
+   "subject": "fix: export PerformSeuratCellQC function for external use",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "export/namespace change only (PerformSeuratCellQC)"
+  },
+  {
+   "sha": "643094433d165787771952f0192ee0ca5d66fd0a",
+   "date": "2024-12-31",
+   "subject": "fix: add DoubletFinder as a remote dependency in DESCRIPTION",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "DESCRIPTION remote dependency metadata only (DoubletFinder)"
+  },
+  {
+   "sha": "9cd3b554b986fde421be668811c276a3686cddd0",
+   "date": "2024-12-31",
+   "subject": "fix update DESCRIPTION to include DoubletFinder as a remote dependency",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "DESCRIPTION remote dependency metadata only (DoubletFinder)"
+  },
+  {
+   "sha": "8c6fd75baeba69b3ec64d27ebf959fe46ed15e7d",
+   "date": "2024-11-23",
+   "subject": "fix: remove unnecessary comma in Reporter$image() call",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "manual page documentation only"
+  },
+  {
+   "sha": "8042215ad297d0d06df271f79e144b07339effd5",
+   "date": "2024-11-22",
+   "subject": "fix: remove unnecessary comma in Reporter$image() call",
+   "module": "R/reporting.R",
+   "kind": "code",
+   "test": null,
+   "reason": "syntax cleanup removing an unnecessary comma in Reporter$image() call; no behavioural change"
+  },
+  {
+   "sha": "1fff9ec400190c1bf552863e4fc74890bfb868a7",
+   "date": "2024-11-20",
+   "subject": "feat: add 'assay' parameter to RunDEAnalysis() and fix when subset is provided for SCT assay",
+   "module": "R/scrna-macros.R",
+   "kind": "code",
+   "test": null,
+   "reason": "target RunDEAnalysis was refactored into RunSeuratDEAnalysis; SCT-assay subset engine path requires SCT object and DE engine"
+  },
+  {
+   "sha": "9266177a6fd476f90e8658fb0d8683209e742410",
+   "date": "2024-11-20",
+   "subject": "fix: make Reporter$image() return neat image component",
+   "module": "R/reporting.R",
+   "kind": "code",
+   "test": "tests/testthat/test-property-core.R::Reporter$image returns well-formed components for static and interactive plots",
+   "reason": ""
+  },
+  {
+   "sha": "ab93ecb9654d71401e86faf705c35e464263e087",
+   "date": "2024-11-20",
+   "subject": "fix: update empty data frame structure in RunEnrichment()",
+   "module": "R/gsea.R",
+   "kind": "code",
+   "test": null,
+   "reason": "target function RunEnrichment was removed/refactored out of the current package; no current API surface"
+  },
+  {
+   "sha": "e30cb1bd6b85ebe022d459f77dfe645adffb9b0b",
+   "date": "2024-11-20",
+   "subject": "fix: export slugify",
+   "module": "R/misc.R",
+   "kind": "code",
+   "test": null,
+   "reason": "export/documentation-only change (adds @export to slugify and a roxygen @param); no behavioural code change"
+  }
+ ]
+}
