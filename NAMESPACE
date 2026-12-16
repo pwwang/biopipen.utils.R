@@ -190,10 +190,6 @@ importFrom(dplyr,
   summarise,
   ungroup
 )
-importFrom(enrichit,
-  EnrichIt,
-  ParseGMT
-)
 importFrom(grDevices,
   dev.off,
   pdf
@@ -224,19 +220,6 @@ importFrom(methods,
   slot
 )
 importFrom(parallel,mclapply)
-importFrom(plotthis,
-  BarPlot,
-  BoxPlot,
-  GSEAPlot,
-  GSEASummaryPlot,
-  Heatmap,
-  Histogram,
-  LinePlot,
-  PieChart,
-  ScatterPlot,
-  ViolinPlot,
-  palette_this
-)
 importFrom(rlang,
   "%||%",
   ":=",
@@ -246,12 +229,6 @@ importFrom(rlang,
   syms
 )
 importFrom(scales,number)
-importFrom(scplotter,
-  CellDimPlot,
-  EnrichmentPlot,
-  FeatureStatPlot,
-  MarkersPlot
-)
 importFrom(stats,
   median,
   na.omit,
