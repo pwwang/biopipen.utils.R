@@ -130,11 +130,31 @@ PerformSeuratQC <- function(object, cell_qc = NULL, gene_qc = NULL) {
 
 #' Run contaminant RNA correction on a Seurat object
 #'
+#' @details
+#' For `method = "decontx"`, `decontXArgs` is passed directly to
+#' `celda::decontX()`. `batch` is a per-cell vector, not a metadata column
+#' name: it must have one value per cell (length `ncol(object)`). Passing a
+#' single string such as `batch = "Sample"` fails with
+#' `length of Dimnames[[2]] (1) is not equal to Dim[2] (...)`.
+#'
+#' In Smart-Cyto, omit `batch` from `decontXArgs`; the stage wrapper uses the
+#' object's `Sample` metadata column when present. If you pass `batch`
+#' explicitly, pass a per-cell vector such as `object$Sample`, not the string
+#' `"Sample"`.
+#'
+#' decontX on a large merged object can run past a 20-minute client limit. The
+#' daemon call can continue after the client times out; inspect
+#' `seurat_object.json` and the object before retrying. A blind retry can run a
+#' second decontX and exhaust memory.
 #' @param object Seurat object
 #' @param method Method to use for contaminant RNA correction. Must be one of "decontx"
 #' (using decontX function from the celda package) and "sccdc" (using scCDC package),
 #' case-insensitively.
 #' @param decontXArgs Arguments to pass to decontX function from the celda package. See `?celda::decontX` for details.
+#' `batch`, if supplied, must be a character vector with one value per cell
+#' (length `ncol(object)`), not a metadata column name. Omit `batch` in
+#' Smart-Cyto to let the wrapper use the `Sample` column; passing
+#' `batch = "Sample"` as a single string fails.
 #' @param scCDCArgs Arguments to pass to scCDC function from the scCDC package.
 #' It is a list with 3 elements: Detection, Quantification and Correction, which are lists of arguments to pass to the corresponding functions
 #' from the scCDC package: `scCDC::ContaminationDetection`, `scCDC::ContaminationQuantification` and `scCDC::ContaminationCorrection`.
@@ -142,12 +162,24 @@ PerformSeuratQC <- function(object, cell_qc = NULL, gene_qc = NULL) {
 #' before contamination correction) in the object. If `FALSE` (default), the assay is dropped
 #' right after the correction to save memory.
 #' @param log Logger
+#' @section Common errors:
+#' * `length of Dimnames[[2]] (1) is not equal to Dim[2] (...)`:
+#'   `decontXArgs$batch` was a single string such as `"Sample"` instead of a
+#'   per-cell vector. Omit `batch` (the Smart-Cyto wrapper fills it from
+#'   `Sample`) or pass `object$Sample`.
+#' * `OUT_OF_ME+` after a long decontX call: the client timed out before the
+#'   daemon finished. Inspect the object and sidecar before retrying.
 #' @return A Seurat object with contaminant RNA corrected counts in the "RNA" assay, the original
 #' counts in the "Contaminated" assay (unless `keep_contam_assay` is `FALSE`), and the tool used
 #' in `@misc$contamination$tool`. For scCDC, the detected GCGs and contamination ratios are
 #' recorded in `@misc$contamination` as well.
 #' @export
 #' @importFrom SeuratObject GetAssayData CreateAssayObject RenameAssays
+#' @examples
+#' \donttest{
+#' obj <- SeuratObject::pbmc_small
+#' obj <- RunContamCorrection(obj, method = "decontx")
+#' }
 RunContamCorrection <- function(
     object,
     method,
@@ -273,6 +305,10 @@ RunContamCorrection <- function(
 #'
 #' This loads each sample without performing any QC, so that QC can be done per sample by
 #' [PerformSeuratQC()] before the samples are merged by [LoadSeuratAndPerformQC()].
+#' @section Prerequisites:
+#' Reading an HDF5 `.h5` file requires the `hdf5r` package on the host. If it is
+#' not installed, loading fails with `Please install hdf5r to read HDF5 files`.
+#' Matrix-market files or directories do not require `hdf5r`.
 #' @param meta Metadata of the samples
 #' Required columns: Sample, RNAData.
 #' The RNAData column should contain the path to the 10X or ParseBio data, either a directory or a file
@@ -527,7 +563,7 @@ LoadSeuratSamples <- function(
 #' has been QC'ed.
 #' @param LoadLoomArgs Arguments to pass to [SeuratDisk::LoadLoom()] when loading loom files.
 #' @param contam_correction Whether to perform contaminant RNA correction. Supported methods: "decontx" (using decontX function from the celda package) and "sccdc" (using scCDC package).
-#' @param decontXArgs Arguments to pass to decontX function from the celda package when `contam_correction` is "decontx". See `?celda::decontX` for details.
+#' @param decontXArgs Arguments to pass to decontX function from the celda package when `contam_correction` is "decontx". See `?celda::decontX` for details. `batch`, if supplied, must be a per-cell vector, not a metadata column name; see [RunContamCorrection()].
 #' @param scCDCArgs Arguments to pass to scCDC package when `contam_correction` is "sccdc". It should be a list containing three sub-lists: Detection, Quantification and Correction, which are the arguments for `scCDC::ContaminationDetection`, `scCDC::ContaminationQuantification` and `scCDC::ContaminationCorrection` functions, respectively. See `?scCDC::ContaminationDetection`, `?scCDC::ContaminationQuantification` and `?scCDC::ContaminationCorrection` for details.
 #' @param keep_contam_assay Whether to keep the `Contaminated` assay (the original counts before
 #' contamination correction) in the object. If `FALSE` (default), the assay is dropped per-sample
@@ -773,10 +809,18 @@ FinishSeuratQC <- function(object, keep_contam_assay = FALSE) {
 
 #' Run DoubletFinder on a Seurat object
 #'
+#' @details
+#' Requires a PCA reduction in `object`: both the optional
+#' `FindNeighbors()`/`FindClusters()` pass and the DoubletFinder steps use
+#' dimensions `1:PCs`. Without PCA the call fails with
+#' `DoubletFinder requires a PCA reduction ...` or
+#' `'pca' not found in this Seurat object`.
 #' @param object Seurat object
 #' @param ncores Number of cores to use
 #' @param ident Cluster identity to use for homotypic doublet proportion estimation.
 #' If NULL or not exists, will run clustering first to get cluster identities.
+#' It must name an existing cell-level cluster column (for example
+#' `seurat_clusters`), not a sample column such as `Sample`.
 #' @param PCs Number of statistically-significant principal components
 #' @param pN The number of generated artificial doublets, expressed as a proportion of the merged
 #' real-artificial data. Default is set to 0.25, based on observation that DoubletFinder
@@ -912,6 +956,13 @@ RunSeuratDoubletFinder <- function(
 }
 #' Run SCDblFinder on a Seurat object
 #'
+#' @details
+#' This function passes `GetAssayData(object, layer = "counts")` as `sce` to
+#' `scDblFinder::scDblFinder()`: it is a counts matrix, not a
+#' `SingleCellExperiment`. Therefore `samples` and `clusters` in `...` must be
+#' per-cell label vectors (for example `object$Sample`). A single metadata
+#' column name such as `"Sample"` is only accepted for an SCE and fails here
+#' with `Passing a column name to the samples or clusters argument only works if sce is a SingleCellExperiment. Please pass the vector of labels.` Smart-Cyto's stage wrapper resolves a metadata column name to its per-cell vector before calling this function.
 #' @param object Seurat object
 #' @param ncores Number of cores to use
 #' @param ... Additional arguments to pass to [scDblFinder::scDblFinder]
@@ -940,11 +991,36 @@ RunSeuratScDblFinder <- function(object, ncores = 1, ...) {
 }
 #' Run doublet detection on a Seurat object
 #'
+#' @section Prerequisites:
+#' With `tool = "DoubletFinder"` (the default), the object must already contain
+#' a PCA reduction. Without PCA, calls fail with
+#' `DoubletFinder requires a PCA reduction ...` or
+#' `'pca' not found in this Seurat object`. In a pipeline that runs doublet
+#' detection before PCA (as Smart-Cyto does), use `tool = "scDblFinder"` unless
+#' the object already has PCA.
+#'
+#' `DoubletFinderArgs$ident` must name an existing cell-level cluster column
+#' (for example `seurat_clusters`); `Sample` is a sample label, not a cluster
+#' identity. If `ident` is absent or not found, the wrapper runs
+#' `FindNeighbors()`/`FindClusters()`, which also requires PCA.
+#'
+#' `tool = "scDblFinder"` does not require PCA.
 #' @param object Seurat object
 #' @param tool Doublet detection tool.
 #' Either "DoubletFinder" or "scDblFinder"
-#' @param DoubletFinderArgs Arguments to pass to [RunSeuratDoubletFinder]
-#' @param scDblFinderArgs Arguments to pass to [RunSeuratScDblFinder]
+#' @param DoubletFinderArgs Arguments to pass to [RunSeuratDoubletFinder].
+#' `ident`, if supplied, must name an existing cluster column (for example
+#' `seurat_clusters`), not a sample column such as `Sample`.
+#' @param scDblFinderArgs Arguments to pass to [RunSeuratScDblFinder].
+#' This function calls scDblFinder on a counts matrix, not a
+#' `SingleCellExperiment`. Pass per-cell label vectors for `samples` and
+#' `clusters`; a metadata column name only works on an SCE. Passing a single
+#' string such as `samples = "Sample"` fails with
+#' `Passing a column name to the samples or clusters argument only works if sce is a SingleCellExperiment. Please pass the vector of labels.`
+#' The Smart-Cyto wrapper expands a metadata column name such as `"Sample"` to
+#' its per-cell vector, so the wrapper JSON form
+#' `{"tool":"scDblFinder","scDblFinderArgs":{"samples":"Sample"},"filter":true}`
+#' is valid there.
 #' @param filter Whether to filter out doublets. Default is TRUE.
 #' If you want to visualize the singlets and doublets, set it to FALSE so that the doublets are not filtered out.
 #' Then you will need to filter them out manually. For example: `object <- subset(object, subset = DoubletFinder_DropletType != "doublet")`
@@ -952,6 +1028,23 @@ RunSeuratScDblFinder <- function(object, ncores = 1, ...) {
 #' @param cache Directory to cache the results. Set to `FALSE` to disable caching
 #' @return The Seurat object with doublet detection results in `@misc$doublets`
 #' @export
+#' @examples
+#' \donttest{
+#' obj <- SeuratObject::pbmc_small
+#' # scDblFinder does not require PCA; samples must be a per-cell label vector
+#' obj <- RunSeuratDoubletDetection(
+#'     obj,
+#'     tool = "scDblFinder",
+#'     scDblFinderArgs = list(samples = obj$groups)
+#' )
+#' # DoubletFinder requires an existing PCA reduction and a cluster identity
+#' obj$seurat_clusters <- obj$groups
+#' obj <- RunSeuratDoubletDetection(
+#'     obj,
+#'     tool = "DoubletFinder",
+#'     DoubletFinderArgs = list(ident = "seurat_clusters")
+#' )
+#' }
 RunSeuratDoubletDetection <- function(
     object,
     tool = "DoubletFinder",

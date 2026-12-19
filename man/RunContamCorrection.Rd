@@ -20,7 +20,11 @@ RunContamCorrection(
 (using decontX function from the celda package) and "sccdc" (using scCDC package),
 case-insensitively.}
 
-\item{decontXArgs}{Arguments to pass to decontX function from the celda package. See \code{?celda::decontX} for details.}
+\item{decontXArgs}{Arguments to pass to decontX function from the celda package. See \code{?celda::decontX} for details.
+\code{batch}, if supplied, must be a character vector with one value per cell
+(length \code{ncol(object)}), not a metadata column name. Omit \code{batch} in
+Smart-Cyto to let the wrapper use the \code{Sample} column; passing
+\code{batch = "Sample"} as a single string fails.}
 
 \item{scCDCArgs}{Arguments to pass to scCDC function from the scCDC package.
 It is a list with 3 elements: Detection, Quantification and Correction, which are lists of arguments to pass to the corresponding functions
@@ -40,4 +44,39 @@ recorded in \verb{@misc$contamination} as well.
 }
 \description{
 Run contaminant RNA correction on a Seurat object
+}
+\details{
+For \code{method = "decontx"}, \code{decontXArgs} is passed directly to
+\code{celda::decontX()}. \code{batch} is a per-cell vector, not a metadata column
+name: it must have one value per cell (length \code{ncol(object)}). Passing a
+single string such as \code{batch = "Sample"} fails with
+\verb{length of Dimnames[[2]] (1) is not equal to Dim[2] (...)}.
+
+In Smart-Cyto, omit \code{batch} from \code{decontXArgs}; the stage wrapper uses the
+object's \code{Sample} metadata column when present. If you pass \code{batch}
+explicitly, pass a per-cell vector such as \code{object$Sample}, not the string
+\code{"Sample"}.
+
+decontX on a large merged object can run past a 20-minute client limit. The
+daemon call can continue after the client times out; inspect
+\code{seurat_object.json} and the object before retrying. A blind retry can run a
+second decontX and exhaust memory.
+}
+\section{Common errors}{
+
+\itemize{
+\item \verb{length of Dimnames[[2]] (1) is not equal to Dim[2] (...)}:
+\code{decontXArgs$batch} was a single string such as \code{"Sample"} instead of a
+per-cell vector. Omit \code{batch} (the Smart-Cyto wrapper fills it from
+\code{Sample}) or pass \code{object$Sample}.
+\item \verb{OUT_OF_ME+} after a long decontX call: the client timed out before the
+daemon finished. Inspect the object and sidecar before retrying.
+}
+}
+
+\examples{
+\donttest{
+obj <- SeuratObject::pbmc_small
+obj <- RunContamCorrection(obj, method = "decontx")
+}
 }

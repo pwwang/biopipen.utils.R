@@ -71,6 +71,13 @@ cells are skipped with a warning.
 This loads each sample without performing any QC, so that QC can be done per sample by
 \code{\link[=PerformSeuratQC]{PerformSeuratQC()}} before the samples are merged by \code{\link[=LoadSeuratAndPerformQC]{LoadSeuratAndPerformQC()}}.
 }
+\section{Prerequisites}{
+
+Reading an HDF5 \code{.h5} file requires the \code{hdf5r} package on the host. If it is
+not installed, loading fails with \verb{Please install hdf5r to read HDF5 files}.
+Matrix-market files or directories do not require \code{hdf5r}.
+}
+
 \examples{
 \donttest{
 datadir <- system.file("extdata", "scrna", package = "biopipen.utils")

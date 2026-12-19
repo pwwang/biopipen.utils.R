@@ -48,6 +48,24 @@ Otherwise, return an empty data frame}
 \description{
 Run differential expression analysis on a Seurat object
 }
+\section{Preflight}{
+
+Before a contrast, count the cells left in the subset by \code{group_by} (for
+example with \code{table()} on the filtered metadata). Every requested group
+needs at least 3 cells. Errors such as \verb{Cell group 1 has fewer than 3 cells}
+or \verb{'NC' (ident_1) is not found in 'Group' (group_by)} mean the subset has
+too few cells (often one or none) in the group; change the subset or skip
+the contrast. A misspelled label is a different failure.
+
+The \code{error} argument does not suppress this Seurat error: \code{error = FALSE}
+still fails. It only converts missing-label checks into a warning and an
+empty result.
+
+Any \code{features} passed through \code{...} must exist in the chosen \code{assay}; check
+the feature names before calling. Failures with \verb{features =} have surfaced
+as \verb{subscript out of bounds} inside \code{rowSums}.
+}
+
 \examples{
 RunSeuratDEAnalysis(SeuratObject::pbmc_small, "groups", "g1", "g2")
 }

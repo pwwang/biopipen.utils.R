@@ -19,4 +19,12 @@ The Seurat object with doublet detection results in \verb{@misc$scDblFinder}
 \description{
 Run SCDblFinder on a Seurat object
 }
+\details{
+This function passes \code{GetAssayData(object, layer = "counts")} as \code{sce} to
+\code{scDblFinder::scDblFinder()}: it is a counts matrix, not a
+\code{SingleCellExperiment}. Therefore \code{samples} and \code{clusters} in \code{...} must be
+per-cell label vectors (for example \code{object$Sample}). A single metadata
+column name such as \code{"Sample"} is only accepted for an SCE and fails here
+with \verb{Passing a column name to the samples or clusters argument only works if sce is a SingleCellExperiment. Please pass the vector of labels.} Smart-Cyto's stage wrapper resolves a metadata column name to its per-cell vector before calling this function.
+}
 \keyword{internal}

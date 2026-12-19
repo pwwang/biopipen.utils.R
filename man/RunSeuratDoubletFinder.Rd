@@ -20,7 +20,9 @@ RunSeuratDoubletFinder(
 \item{object}{Seurat object}
 
 \item{ident}{Cluster identity to use for homotypic doublet proportion estimation.
-If NULL or not exists, will run clustering first to get cluster identities.}
+If NULL or not exists, will run clustering first to get cluster identities.
+It must name an existing cell-level cluster column (for example
+\code{seurat_clusters}), not a sample column such as \code{Sample}.}
 
 \item{ncores}{Number of cores to use}
 
@@ -42,5 +44,12 @@ The Seurat object with doublet detection results in \verb{@misc$doubletFinder}
 }
 \description{
 Run DoubletFinder on a Seurat object
+}
+\details{
+Requires a PCA reduction in \code{object}: both the optional
+\code{FindNeighbors()}/\code{FindClusters()} pass and the DoubletFinder steps use
+dimensions \code{1:PCs}. Without PCA the call fails with
+\verb{DoubletFinder requires a PCA reduction ...} or
+\verb{'pca' not found in this Seurat object}.
 }
 \keyword{internal}
