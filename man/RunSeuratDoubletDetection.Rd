@@ -76,11 +76,14 @@ obj <- RunSeuratDoubletDetection(
     scDblFinderArgs = list(samples = obj$groups)
 )
 # DoubletFinder requires an existing PCA reduction and a cluster identity
-obj$seurat_clusters <- obj$groups
-obj <- RunSeuratDoubletDetection(
-    obj,
-    tool = "DoubletFinder",
-    DoubletFinderArgs = list(ident = "seurat_clusters")
-)
+# (run only if DoubletFinder is installed; it is a Suggests/Remotes package)
+if (requireNamespace("DoubletFinder", quietly = TRUE)) {
+    obj$seurat_clusters <- obj$groups
+    obj <- RunSeuratDoubletDetection(
+        obj,
+        tool = "DoubletFinder",
+        DoubletFinderArgs = list(ident = "seurat_clusters")
+    )
+}
 }
 }
