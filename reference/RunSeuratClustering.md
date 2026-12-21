@@ -79,7 +79,7 @@ The Seurat object with clustering results
 ``` r
 # \donttest{
 obj <- RunSeuratClustering(SeuratObject::pbmc_small)
-#> INFO    [2026-12-21 21:29:46] Running RunPCA (npcs=50, dims=1:30) ...
+#> INFO    [2026-12-21 21:30:27] Running RunPCA (npcs=50, dims=1:30) ...
 #> Warning: You're computing too large a percentage of total singular values, use a standard svd instead.
 #> Warning: Requested number is larger than the number of available items (20). Setting to 20.
 #> Warning: Requested number is larger than the number of available items (20). Setting to 20.
@@ -101,11 +101,11 @@ obj <- RunSeuratClustering(SeuratObject::pbmc_small)
 #> PC_ 5 
 #> Positive:  MYL9, PARVB, IGLL5, TREML1, AKR1C3, PGRMC1, HLA-DPB1, S100A9, TUBB1, PF4 
 #> Negative:  VDAC3, RP11-290F20.3, RUFY1, CD1C, HLA-DQA1, CA2, S100A8, PPBP, GNLY, SDPR 
-#> INFO    [2026-12-21 21:29:47] Running FindNeighbors (reduction=pca) ...
+#> INFO    [2026-12-21 21:30:28] Running FindNeighbors (reduction=pca) ...
 #> Computing nearest neighbor graph
 #> Computing SNN
-#> INFO    [2026-12-21 21:29:48] Running FindClusters ...
-#> INFO    [2026-12-21 21:29:48]   applying resolution: 0.8
+#> INFO    [2026-12-21 21:30:29] Running FindClusters ...
+#> INFO    [2026-12-21 21:30:29]   applying resolution: 0.8
 #> Modularity Optimizer version 1.3.0 by Ludo Waltman and Nees Jan van Eck
 #> 
 #> Number of nodes: 80
@@ -115,14 +115,14 @@ obj <- RunSeuratClustering(SeuratObject::pbmc_small)
 #> Maximum modularity in 10 random starts: 0.4014
 #> Number of communities: 2
 #> Elapsed time: 0 seconds
-#> INFO    [2026-12-21 21:29:49]   Found clusters (with resolution 0.8):
-#> INFO    [2026-12-21 21:29:49]    | c1(44), c2(36)
-#> INFO    [2026-12-21 21:29:49] Running RunUMAP ...
-#> INFO    [2026-12-21 21:29:49]   reduction=pca, dims=1:19, umap.method=uwot, n.neighbors=30
-#> 21:29:49 UMAP embedding parameters a = 0.9922 b = 1.112
-#> 21:29:49 Read 80 rows and found 19 numeric columns
-#> 21:29:49 Using Annoy for neighbor search, n_neighbors = 30
-#> 21:29:49 Building Annoy index with metric = cosine, n_trees = 50
+#> INFO    [2026-12-21 21:30:30]   Found clusters (with resolution 0.8):
+#> INFO    [2026-12-21 21:30:30]    | c1(44), c2(36)
+#> INFO    [2026-12-21 21:30:31] Running RunUMAP ...
+#> INFO    [2026-12-21 21:30:31]   reduction=pca, dims=1:19, umap.method=uwot, n.neighbors=30
+#> 21:30:31 UMAP embedding parameters a = 0.9922 b = 1.112
+#> 21:30:31 Read 80 rows and found 19 numeric columns
+#> 21:30:31 Using Annoy for neighbor search, n_neighbors = 30
+#> 21:30:31 Building Annoy index with metric = cosine, n_trees = 50
 #> 0%   10   20   30   40   50   60   70   80   90   100%
 #> [----|----|----|----|----|----|----|----|----|----|
 #> *
@@ -176,16 +176,16 @@ obj <- RunSeuratClustering(SeuratObject::pbmc_small)
 #> *
 #> *
 #> |
-#> 21:29:49 Writing NN index file to temp file /tmp/Rtmp7dl7Kz/file2c90c3401ed
-#> 21:29:49 Searching Annoy index using 1 thread, search_k = 3000
-#> 21:29:49 Annoy recall = 100%
-#> 21:29:50 Commencing smooth kNN distance calibration using 1 thread
+#> 21:30:31 Writing NN index file to temp file /tmp/RtmpSeD11N/file2c746e56ed6c
+#> 21:30:31 Searching Annoy index using 1 thread, search_k = 3000
+#> 21:30:31 Annoy recall = 100%
+#> 21:30:32 Commencing smooth kNN distance calibration using 1 thread
 #>  with target n_neighbors = 30
-#> 21:29:50 7 smooth knn distance failures
-#> 21:29:52 Initializing from normalized Laplacian + noise (using RSpectra)
-#> 21:29:52 Commencing optimization for 500 epochs, with 2664 positive edges
-#> 21:29:52 Using rng type: pcg
-#> 21:29:53 Optimization finished
+#> 21:30:32 7 smooth knn distance failures
+#> 21:30:34 Initializing from normalized Laplacian + noise (using RSpectra)
+#> 21:30:34 Commencing optimization for 500 epochs, with 2664 positive edges
+#> 21:30:34 Using rng type: pcg
+#> 21:30:35 Optimization finished
 GetIdentityColumn(obj)
 #> Warning: [GetIdentityColumn] Using 'seurat_clusters' as the identity column, other candidates: seurat_clusters.0.8
 #> [1] "seurat_clusters"

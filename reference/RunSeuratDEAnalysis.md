@@ -78,7 +78,7 @@ RunSeuratDEAnalysis(
 
 ``` r
 RunSeuratDEAnalysis(SeuratObject::pbmc_small, "groups", "g1", "g2")
-#> INFO    [2026-12-21 21:29:54] Running DE analysis with group_by = groups, ident_1 = g1, ident_2 = g2, assay = RNA, recorrect_umi = FALSE
+#> INFO    [2026-12-21 21:30:37] Running DE analysis with group_by = groups, ident_1 = g1, ident_2 = g2, assay = RNA, recorrect_umi = FALSE
 #>                    p_val avg_log2FC pct.1 pct.2 p_val_adj          gene groups
 #> NOSIP         0.02870319  1.2224797 0.455 0.194         1         NOSIP  g1:g2
 #> LYAR          0.02920961  0.8205500 0.159 0.389         1          LYAR  g1:g2
