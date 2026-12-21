@@ -105,13 +105,6 @@ LoadSeuratSamples(
 A named list of Seurat objects, one per sample. Samples that have no
 data or no cells are skipped with a warning.
 
-## Prerequisites
-
-Reading an HDF5 `.h5` file requires the `hdf5r` package on the host. If
-it is not installed, loading fails with
-`Please install hdf5r to read HDF5 files`. Matrix-market files or
-directories do not require `hdf5r`.
-
 ## Examples
 
 ``` r
@@ -126,8 +119,8 @@ meta <- data.frame(
 )
 
 objs <- LoadSeuratSamples(meta)
-#> INFO    [2026-12-21 21:29:06] - Loading Sample1 ...
-#> INFO    [2026-12-21 21:29:07] - Loading Sample2 ...
+#> INFO    [2026-12-21 21:29:26] - Loading Sample1 ...
+#> INFO    [2026-12-21 21:29:27] - Loading Sample2 ...
 names(objs)
 #> [1] "Sample1" "Sample2"
 # }

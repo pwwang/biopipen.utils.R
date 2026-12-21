@@ -64,22 +64,11 @@ Either "DoubletFinder" or "scDblFinder"</p></dd>
 
 
 <dt id="arg-doubletfinderargs">DoubletFinderArgs<a class="anchor" aria-label="anchor" href="#arg-doubletfinderargs"></a></dt>
-<dd><p>Arguments to pass to <a href="RunSeuratDoubletFinder.html">RunSeuratDoubletFinder</a>.
-<code>ident</code>, if supplied, must name an existing cluster column (for example
-<code>seurat_clusters</code>), not a sample column such as <code>Sample</code>.</p></dd>
+<dd><p>Arguments to pass to <a href="RunSeuratDoubletFinder.html">RunSeuratDoubletFinder</a></p></dd>
 
 
 <dt id="arg-scdblfinderargs">scDblFinderArgs<a class="anchor" aria-label="anchor" href="#arg-scdblfinderargs"></a></dt>
-<dd><p>Arguments to pass to <a href="RunSeuratScDblFinder.html">RunSeuratScDblFinder</a>.
-This function calls scDblFinder on a counts matrix, not a
-<code>SingleCellExperiment</code>. Pass per-cell label vectors for <code>samples</code> and
-<code>clusters</code>; a metadata column name only works on an SCE. Passing a single
-string such as <code>samples = "Sample"</code> fails with
-<code>Passing a column name to the samples or clusters argument only works if sce is a SingleCellExperiment. Please pass the vector of labels.</code>
-The Smart-Cyto wrapper expands a metadata column name such as <code>"Sample"</code> to
-its per-cell vector, so the wrapper JSON form
-<code>{"tool":"scDblFinder","scDblFinderArgs":{"samples":"Sample"},"filter":true}</code>
-is valid there.</p></dd>
+<dd><p>Arguments to pass to <a href="RunSeuratScDblFinder.html">RunSeuratScDblFinder</a></p></dd>
 
 
 <dt id="arg-filter">filter<a class="anchor" aria-label="anchor" href="#arg-filter"></a></dt>
@@ -100,64 +89,7 @@ Then you will need to filter them out manually. For example: <code>object &lt;- 
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>The Seurat object with doublet detection results in <code>@misc$doublets</code></p>
     </div>
-    <div class="section level2">
-    <h2 id="prerequisites">Prerequisites<a class="anchor" aria-label="anchor" href="#prerequisites"></a></h2>
 
-
-<p>With <code>tool = "DoubletFinder"</code> (the default), the object must already contain
-a PCA reduction. Without PCA, calls fail with
-<code>DoubletFinder requires a PCA reduction ...</code> or
-<code>'pca' not found in this Seurat object</code>. In a pipeline that runs doublet
-detection before PCA (as Smart-Cyto does), use <code>tool = "scDblFinder"</code> unless
-the object already has PCA.</p>
-<p><code>DoubletFinderArgs$ident</code> must name an existing cell-level cluster column
-(for example <code>seurat_clusters</code>); <code>Sample</code> is a sample label, not a cluster
-identity. If <code>ident</code> is absent or not found, the wrapper runs
-<code>FindNeighbors()</code>/<code>FindClusters()</code>, which also requires PCA.</p>
-<p><code>tool = "scDblFinder"</code> does not require PCA.</p>
-    </div>
-
-    <div class="section level2">
-    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
-<span class="r-in"><span><span class="va">obj</span> <span class="op">&lt;-</span> <span class="fu">SeuratObject</span><span class="fu">::</span><span class="va"><a href="https://satijalab.github.io/seurat-object/reference/pbmc_small.html" class="external-link">pbmc_small</a></span></span></span>
-<span class="r-in"><span><span class="co"># scDblFinder does not require PCA; samples must be a per-cell label vector</span></span></span>
-<span class="r-in"><span><span class="va">obj</span> <span class="op">&lt;-</span> <span class="fu">RunSeuratDoubletDetection</span><span class="op">(</span></span></span>
-<span class="r-in"><span>    <span class="va">obj</span>,</span></span>
-<span class="r-in"><span>    tool <span class="op">=</span> <span class="st">"scDblFinder"</span>,</span></span>
-<span class="r-in"><span>    scDblFinderArgs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>samples <span class="op">=</span> <span class="va">obj</span><span class="op">$</span><span class="va">groups</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> INFO    [2026-12-21 21:29:34] Running doublet detection using scDblFinder ...</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Assuming the input to be a matrix of counts or expected counts.</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Some cells in `sce` have an extremely low read counts; note that these could trigger errors and might best be filtered out</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 
-  |                                                                            
-  |                                                                      |   0%</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Some cells in `sce` have an extremely low read counts; note that these could trigger errors and might best be filtered out</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>scDblFinder might not work well with very low numbers of cells.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 
-  |                                                                            
-  |===================================                                   |  50%</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Some cells in `sce` have an extremely low read counts; note that these could trigger errors and might best be filtered out</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>scDblFinder might not work well with very low numbers of cells.</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 
-  |                                                                            
-  |======================================================================| 100%</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> INFO    [2026-12-21 21:29:43] Filtering out doublets ...</span>
-<span class="r-in"><span><span class="co"># DoubletFinder requires an existing PCA reduction and a cluster identity</span></span></span>
-<span class="r-in"><span><span class="co"># (run only if DoubletFinder is installed; it is a Suggests/Remotes package)</span></span></span>
-<span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/ns-load.html" class="external-link">requireNamespace</a></span><span class="op">(</span><span class="st">"DoubletFinder"</span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>
-<span class="r-in"><span>    <span class="va">obj</span><span class="op">$</span><span class="va">seurat_clusters</span> <span class="op">&lt;-</span> <span class="va">obj</span><span class="op">$</span><span class="va">groups</span></span></span>
-<span class="r-in"><span>    <span class="va">obj</span> <span class="op">&lt;-</span> <span class="fu">RunSeuratDoubletDetection</span><span class="op">(</span></span></span>
-<span class="r-in"><span>        <span class="va">obj</span>,</span></span>
-<span class="r-in"><span>        tool <span class="op">=</span> <span class="st">"DoubletFinder"</span>,</span></span>
-<span class="r-in"><span>        DoubletFinderArgs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>ident <span class="op">=</span> <span class="st">"seurat_clusters"</span><span class="op">)</span></span></span>
-<span class="r-in"><span>    <span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span></span></span>
-<span class="r-in"><span><span class="co"># }</span></span></span>
-</code></pre></div>
-    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

@@ -28,8 +28,7 @@ RunSeuratDoubletFinder(
 
   Cluster identity to use for homotypic doublet proportion estimation.
   If NULL or not exists, will run clustering first to get cluster
-  identities. It must name an existing cell-level cluster column (for
-  example `seurat_clusters`), not a sample column such as `Sample`.
+  identities.
 
 - ncores:
 
@@ -62,11 +61,3 @@ RunSeuratDoubletFinder(
 
 The Seurat object with doublet detection results in
 `@misc$doubletFinder`
-
-## Details
-
-Requires a PCA reduction in `object`: both the optional
-`FindNeighbors()`/`FindClusters()` pass and the DoubletFinder steps use
-dimensions `1:PCs`. Without PCA the call fails with
-`DoubletFinder requires a PCA reduction ...` or
-`'pca' not found in this Seurat object`.

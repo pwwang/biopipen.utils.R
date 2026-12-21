@@ -64,11 +64,7 @@ case-insensitively.</p></dd>
 
 
 <dt id="arg-decontxargs">decontXArgs<a class="anchor" aria-label="anchor" href="#arg-decontxargs"></a></dt>
-<dd><p>Arguments to pass to decontX function from the celda package. See <code><a href="https://rdrr.io/pkg/celda/man/decontX.html" class="external-link">?celda::decontX</a></code> for details.
-<code>batch</code>, if supplied, must be a character vector with one value per cell
-(length <code>ncol(object)</code>), not a metadata column name. Omit <code>batch</code> in
-Smart-Cyto to let the wrapper use the <code>Sample</code> column; passing
-<code>batch = "Sample"</code> as a single string fails.</p></dd>
+<dd><p>Arguments to pass to decontX function from the celda package. See <code><a href="https://rdrr.io/pkg/celda/man/decontX.html" class="external-link">?celda::decontX</a></code> for details.</p></dd>
 
 
 <dt id="arg-sccdcargs">scCDCArgs<a class="anchor" aria-label="anchor" href="#arg-sccdcargs"></a></dt>
@@ -94,58 +90,7 @@ counts in the "Contaminated" assay (unless <code>keep_contam_assay</code> is <co
 in <code>@misc$contamination$tool</code>. For scCDC, the detected GCGs and contamination ratios are
 recorded in <code>@misc$contamination</code> as well.</p>
     </div>
-    <div class="section level2">
-    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>For <code>method = "decontx"</code>, <code>decontXArgs</code> is passed directly to
-<code><a href="https://rdrr.io/pkg/celda/man/decontX.html" class="external-link">celda::decontX()</a></code>. <code>batch</code> is a per-cell vector, not a metadata column
-name: it must have one value per cell (length <code>ncol(object)</code>). Passing a
-single string such as <code>batch = "Sample"</code> fails with
-<code>length of Dimnames[[2]] (1) is not equal to Dim[2] (...)</code>.</p>
-<p>In Smart-Cyto, omit <code>batch</code> from <code>decontXArgs</code>; the stage wrapper uses the
-object's <code>Sample</code> metadata column when present. If you pass <code>batch</code>
-explicitly, pass a per-cell vector such as <code>object$Sample</code>, not the string
-<code>"Sample"</code>.</p>
-<p>decontX on a large merged object can run past a 20-minute client limit. The
-daemon call can continue after the client times out; inspect
-<code>seurat_object.json</code> and the object before retrying. A blind retry can run a
-second decontX and exhaust memory.</p>
-    </div>
-    <div class="section level2">
-    <h2 id="common-errors">Common errors<a class="anchor" aria-label="anchor" href="#common-errors"></a></h2>
 
-
-<ul><li><p><code>length of Dimnames[[2]] (1) is not equal to Dim[2] (...)</code>:
-<code>decontXArgs$batch</code> was a single string such as <code>"Sample"</code> instead of a
-per-cell vector. Omit <code>batch</code> (the Smart-Cyto wrapper fills it from
-<code>Sample</code>) or pass <code>object$Sample</code>.</p></li>
-<li><p><code>OUT_OF_ME+</code> after a long decontX call: the client timed out before the
-daemon finished. Inspect the object and sidecar before retrying.</p></li>
-</ul></div>
-
-    <div class="section level2">
-    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
-<span class="r-in"><span><span class="va">obj</span> <span class="op">&lt;-</span> <span class="fu">SeuratObject</span><span class="fu">::</span><span class="va"><a href="https://satijalab.github.io/seurat-object/reference/pbmc_small.html" class="external-link">pbmc_small</a></span></span></span>
-<span class="r-in"><span><span class="va">obj</span> <span class="op">&lt;-</span> <span class="fu">RunContamCorrection</span><span class="op">(</span><span class="va">obj</span>, method <span class="op">=</span> <span class="st">"decontx"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> INFO    [2026-12-21 21:29:11] Performing contaminant RNA correction with method 'decontx' on 'SeuratProject' ...</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> --------------------------------------------------</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Starting DecontX</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> --------------------------------------------------</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Mon Dec 21 21:29:11 2026 .. Analyzing all cells</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Mon Dec 21 21:29:11 2026 .... Generating UMAP and estimating cell types</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Mon Dec 21 21:29:16 2026 .... Estimating contamination</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Mon Dec 21 21:29:16 2026 ...... Completed iteration: 10 | converge: 0.005426</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Mon Dec 21 21:29:16 2026 ...... Completed iteration: 20 | converge: 0.001366</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Mon Dec 21 21:29:16 2026 ...... Completed iteration: 24 | converge: 0.0009348</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Mon Dec 21 21:29:16 2026 .. Calculating final decontaminated matrix</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> --------------------------------------------------</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Completed DecontX. Total time: 4.086092 secs</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> --------------------------------------------------</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Renaming default assay from RNA to Contaminated</span>
-<span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Key ‘rna_’ taken, using ‘contaminated_’ instead</span>
-<span class="r-in"><span><span class="co"># }</span></span></span>
-</code></pre></div>
-    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 
