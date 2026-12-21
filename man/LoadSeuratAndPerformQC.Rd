@@ -88,7 +88,7 @@ has been QC'ed.}
 
 \item{contam_correction}{Whether to perform contaminant RNA correction. Supported methods: "decontx" (using decontX function from the celda package) and "sccdc" (using scCDC package).}
 
-\item{decontXArgs}{Arguments to pass to decontX function from the celda package when \code{contam_correction} is "decontx". See \code{?celda::decontX} for details.}
+\item{decontXArgs}{Arguments to pass to decontX function from the celda package when \code{contam_correction} is "decontx". See \code{?celda::decontX} for details. \code{batch}, if supplied, must be a per-cell vector, not a metadata column name; see \code{\link[=RunContamCorrection]{RunContamCorrection()}}.}
 
 \item{scCDCArgs}{Arguments to pass to scCDC package when \code{contam_correction} is "sccdc". It should be a list containing three sub-lists: Detection, Quantification and Correction, which are the arguments for \code{scCDC::ContaminationDetection}, \code{scCDC::ContaminationQuantification} and \code{scCDC::ContaminationCorrection} functions, respectively. See \code{?scCDC::ContaminationDetection}, \code{?scCDC::ContaminationQuantification} and \code{?scCDC::ContaminationCorrection} for details.}
 

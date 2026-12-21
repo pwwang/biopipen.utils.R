@@ -20,9 +20,20 @@ RunSeuratDoubletDetection(
 \item{tool}{Doublet detection tool.
 Either "DoubletFinder" or "scDblFinder"}
 
-\item{DoubletFinderArgs}{Arguments to pass to \link{RunSeuratDoubletFinder}}
+\item{DoubletFinderArgs}{Arguments to pass to \link{RunSeuratDoubletFinder}.
+\code{ident}, if supplied, must name an existing cluster column (for example
+\code{seurat_clusters}), not a sample column such as \code{Sample}.}
 
-\item{scDblFinderArgs}{Arguments to pass to \link{RunSeuratScDblFinder}}
+\item{scDblFinderArgs}{Arguments to pass to \link{RunSeuratScDblFinder}.
+This function calls scDblFinder on a counts matrix, not a
+\code{SingleCellExperiment}. Pass per-cell label vectors for \code{samples} and
+\code{clusters}; a metadata column name only works on an SCE. Passing a single
+string such as \code{samples = "Sample"} fails with
+\verb{Passing a column name to the samples or clusters argument only works if sce is a SingleCellExperiment. Please pass the vector of labels.}
+The Smart-Cyto wrapper expands a metadata column name such as \code{"Sample"} to
+its per-cell vector, so the wrapper JSON form
+\verb{\{"tool":"scDblFinder","scDblFinderArgs":\{"samples":"Sample"\},"filter":true\}}
+is valid there.}
 
 \item{filter}{Whether to filter out doublets. Default is TRUE.
 If you want to visualize the singlets and doublets, set it to FALSE so that the doublets are not filtered out.
@@ -37,4 +48,42 @@ The Seurat object with doublet detection results in \verb{@misc$doublets}
 }
 \description{
 Run doublet detection on a Seurat object
+}
+\section{Prerequisites}{
+
+With \code{tool = "DoubletFinder"} (the default), the object must already contain
+a PCA reduction. Without PCA, calls fail with
+\verb{DoubletFinder requires a PCA reduction ...} or
+\verb{'pca' not found in this Seurat object}. In a pipeline that runs doublet
+detection before PCA (as Smart-Cyto does), use \code{tool = "scDblFinder"} unless
+the object already has PCA.
+
+\code{DoubletFinderArgs$ident} must name an existing cell-level cluster column
+(for example \code{seurat_clusters}); \code{Sample} is a sample label, not a cluster
+identity. If \code{ident} is absent or not found, the wrapper runs
+\code{FindNeighbors()}/\code{FindClusters()}, which also requires PCA.
+
+\code{tool = "scDblFinder"} does not require PCA.
+}
+
+\examples{
+\donttest{
+obj <- SeuratObject::pbmc_small
+# scDblFinder does not require PCA; samples must be a per-cell label vector
+obj <- RunSeuratDoubletDetection(
+    obj,
+    tool = "scDblFinder",
+    scDblFinderArgs = list(samples = obj$groups)
+)
+# DoubletFinder requires an existing PCA reduction and a cluster identity
+# (run only if DoubletFinder is installed; it is a Suggests/Remotes package)
+if (requireNamespace("DoubletFinder", quietly = TRUE)) {
+    obj$seurat_clusters <- obj$groups
+    obj <- RunSeuratDoubletDetection(
+        obj,
+        tool = "DoubletFinder",
+        DoubletFinderArgs = list(ident = "seurat_clusters")
+    )
+}
+}
 }

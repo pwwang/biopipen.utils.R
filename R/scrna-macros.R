@@ -170,6 +170,21 @@ AddSeuratCommand <- function(
 #'
 #' Run differential expression analysis on a Seurat object
 #'
+#' @section Preflight:
+#' Before a contrast, count the cells left in the subset by `group_by` (for
+#' example with `table()` on the filtered metadata). Every requested group
+#' needs at least 3 cells. Errors such as `Cell group 1 has fewer than 3 cells`
+#' or `'NC' (ident_1) is not found in 'Group' (group_by)` mean the subset has
+#' too few cells (often one or none) in the group; change the subset or skip
+#' the contrast. A misspelled label is a different failure.
+#'
+#' The `error` argument does not suppress this Seurat error: `error = FALSE`
+#' still fails. It only converts missing-label checks into a warning and an
+#' empty result.
+#'
+#' Any `features` passed through `...` must exist in the chosen `assay`; check
+#' the feature names before calling. Failures with `features =` have surfaced
+#' as `subscript out of bounds` inside `rowSums`.
 #' @param object Seurat object
 #' @param group_by Column name in meta.data to group cells by
 #' @param ident_1 Identity of the first group of cells
