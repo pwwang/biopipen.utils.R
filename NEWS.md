@@ -1,5 +1,13 @@
 # biopipen.utils (development)
 
+## 0.5.5
+
+- ci: fix red build - pin RcppEigen for celda, refresh re-exports.Rd (#6)
+- test: property tests for historical bug fixes (#8)
+- test: implicit invariants audit: proofs, argued-only invariants and minimized counterexamples (#9)
+- perf: lazy-load scplotter, plotthis and enrichit namespaces in biopipen.utils (namespace load ~2.5x faster) (#7)
+- docs(scrna): document decontX batch, doublet prerequisites, and DE preflight errors (#10)
+
 ## 0.5.4
 
 ### Bug fixes
