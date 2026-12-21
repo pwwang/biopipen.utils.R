@@ -76,7 +76,12 @@ contain columns <code>"gene"</code> (or gene symbols as rownames),
 <code>"p_val"</code>, and <code>"avg_log2FC"</code>. For percentage-based plots
 (<code>volcano_pct</code>, <code>jitter_pct</code>, <code>heatmap_pct</code>,
 <code>dot_pct</code>), columns <code>"pct.1"</code> and <code>"pct.2"</code> are also
-required.</p></dd>
+required. When reading DE results from a CSV, the table has a
+<code>"gene"</code> column and duplicated <code>"p_val"</code> values. Read it
+with <code>read.csv(file, check.names = FALSE)</code> and do not set
+<code>row.names = 1</code>: <code>markers</code> needs unique gene identifiers,
+either in the <code>"gene"</code> column or as unique row names, and
+duplicate row names are an error.</p></dd>
 
 
 <dt id="arg-object">object<a class="anchor" aria-label="anchor" href="#arg-object"></a></dt>
@@ -151,8 +156,9 @@ is numeric. For jitter plots, it is also passed to
 
 
 <dt id="arg-select">select<a class="anchor" aria-label="anchor" href="#arg-select"></a></dt>
-<dd><p>How to select markers for display or labeling. See
-<strong>Marker selection and filtering</strong> section for full details.</p><ul><li><p>Numeric: Top N markers per <code>each</code> group, or overall when
+<dd><p>How to select markers for display or labeling. Must be a
+numeric value or an atomic character vector (a list is not accepted).
+See <strong>Marker selection and filtering</strong> section for full details.</p><ul><li><p>Numeric: Top N markers per <code>each</code> group, or overall when
 <code>each</code> is <code>NULL</code> (default: <code>5</code> for volcano/jitter
 types and for expression plot types when <code>each</code> selects
 markers per group, <code>10</code> otherwise).</p></li>
@@ -227,12 +233,16 @@ and significance marks are shown. Default: <code>FALSE</code>.</p></dd>
     <dt><code>sig_mark</code></dt>
 <dd><p>Character. The symbol or compound mark used to annotate
 statistically significant cells in <code>heatmap_log2fc</code> and
-<code>heatmap_pct</code> plots. Must be a valid ComplexHeatmap mark: single
-characters (<code>"-"</code>, <code>"|"</code>, <code>"+"</code>, <code>"/"</code>,
-<code>"\\"</code>, <code>"x"</code>, <code>"o"</code>) or compound marks
-(<code>"[*]"</code>, <code>"&lt;*&gt;"</code>, <code>"(*)"</code>, <code>"{*}"</code>). Note that
-<code>"*"</code> conflicts with <code>show_labels = TRUE</code> because both use
-the label layer — use a compound mark instead. Default: <code>"*"</code>.</p></dd>
+<code>heatmap_pct</code> plots. Must be a valid mark for
+<code><a href="https://pwwang.github.io/plotthis/reference/Heatmap.html" class="external-link">plotthis::Heatmap()</a></code>. Valid single
+characters are <code>"-"</code>, <code>"|"</code>, <code>"+"</code>, <code>"/"</code>,
+<code>"\\"</code>, <code>"x"</code>, and <code>"o"</code>. Compound marks wrap one of
+those inner marks in <code>"[]"</code>, <code>"()"</code>, <code>"&lt;&gt;"</code>, or
+<code>"{}"</code>; for example <code>"{}"</code> or <code>"[x]"</code>. Do not use
+<code>"*"</code> as a mark: the Heatmap mark parser rejects it and the label
+layer uses it already; with <code>cutoff</code> and
+<code>show_labels = TRUE</code> the call fails validation. Default:
+<code>"*"</code> (drawn by the label layer when <code>show_labels = FALSE</code>).</p></dd>
 
     <dt><code>flatten_markers</code></dt>
 <dd><p>Logical. Only for the expression <code>heatmap</code> and

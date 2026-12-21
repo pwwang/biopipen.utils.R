@@ -42,7 +42,12 @@ VizDEGs(
   Must contain columns `"gene"` (or gene symbols as rownames),
   `"p_val"`, and `"avg_log2FC"`. For percentage-based plots
   (`volcano_pct`, `jitter_pct`, `heatmap_pct`, `dot_pct`), columns
-  `"pct.1"` and `"pct.2"` are also required.
+  `"pct.1"` and `"pct.2"` are also required. When reading DE results
+  from a CSV, the table has a `"gene"` column and duplicated `"p_val"`
+  values. Read it with `read.csv(file, check.names = FALSE)` and do not
+  set `row.names = 1`: `markers` needs unique gene identifiers, either
+  in the `"gene"` column or as unique row names, and duplicate row names
+  are an error.
 
 - object:
 
@@ -113,8 +118,9 @@ VizDEGs(
 
 - select:
 
-  How to select markers for display or labeling. See **Marker selection
-  and filtering** section for full details.
+  How to select markers for display or labeling. Must be a numeric value
+  or an atomic character vector (a list is not accepted). See **Marker
+  selection and filtering** section for full details.
 
   - Numeric: Top N markers per `each` group, or overall when `each` is
     `NULL` (default: `5` for volcano/jitter types and for expression
@@ -199,11 +205,15 @@ VizDEGs(
 
   :   Character. The symbol or compound mark used to annotate
       statistically significant cells in `heatmap_log2fc` and
-      `heatmap_pct` plots. Must be a valid ComplexHeatmap mark: single
-      characters (`"-"`, `"|"`, `"+"`, `"/"`, `"\\"`, `"x"`, `"o"`) or
-      compound marks (`"[*]"`, `"<*>"`, `"(*)"`, `"{*}"`). Note that
-      `"*"` conflicts with `show_labels = TRUE` because both use the
-      label layer — use a compound mark instead. Default: `"*"`.
+      `heatmap_pct` plots. Must be a valid mark for
+      [`plotthis::Heatmap()`](https://pwwang.github.io/plotthis/reference/Heatmap.html).
+      Valid single characters are `"-"`, `"|"`, `"+"`, `"/"`, `"\\"`,
+      `"x"`, and `"o"`. Compound marks wrap one of those inner marks in
+      `"[]"`, `"()"`, `"<>"`, or `"{}"`; for example `"{}"` or `"[x]"`.
+      Do not use `"*"` as a mark: the Heatmap mark parser rejects it and
+      the label layer uses it already; with `cutoff` and
+      `show_labels = TRUE` the call fails validation. Default: `"*"`
+      (drawn by the label layer when `show_labels = FALSE`).
 
   `flatten_markers`
 
