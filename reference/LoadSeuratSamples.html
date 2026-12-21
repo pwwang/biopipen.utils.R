@@ -125,6 +125,14 @@ and the second column the new names.</p></dd>
     <p>A named list of Seurat objects, one per sample. Samples that have no data or no
 cells are skipped with a warning.</p>
     </div>
+    <div class="section level2">
+    <h2 id="prerequisites">Prerequisites<a class="anchor" aria-label="anchor" href="#prerequisites"></a></h2>
+
+
+<p>Reading an HDF5 <code>.h5</code> file requires the <code>hdf5r</code> package on the host. If it is
+not installed, loading fails with <code>Please install hdf5r to read HDF5 files</code>.
+Matrix-market files or directories do not require <code>hdf5r</code>.</p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
@@ -139,8 +147,8 @@ cells are skipped with a warning.</p>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">objs</span> <span class="op">&lt;-</span> <span class="fu">LoadSeuratSamples</span><span class="op">(</span><span class="va">meta</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> INFO    [2026-12-21 21:19:24] - Loading Sample1 ...</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> INFO    [2026-12-21 21:19:25] - Loading Sample2 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> INFO    [2026-12-21 21:29:06] - Loading Sample1 ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> INFO    [2026-12-21 21:29:07] - Loading Sample2 ...</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">objs</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Sample1" "Sample2"</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>

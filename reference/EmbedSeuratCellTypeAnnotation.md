@@ -102,9 +102,9 @@ rec <- RunCellTypeAnnotation(
     args = list(cell_types = list(g1 = "T", g2 = "B")),
     ident = "groups"
 )
-#> INFO    [2026-12-21 21:19:17] Running cell type annotation tool 'direct' ...
+#> INFO    [2026-12-21 21:28:58] Running cell type annotation tool 'direct' ...
 obj <- EmbedSeuratCellTypeAnnotation(obj, rec, ident = "groups")
-#> INFO    [2026-12-21 21:19:17] Adding annotation as new column: CellType
+#> INFO    [2026-12-21 21:28:58] Adding annotation as new column: CellType
 table(obj$CellType)
 #> 
 #>  T  B 
