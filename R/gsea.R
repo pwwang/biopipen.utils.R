@@ -6,26 +6,23 @@
 #' @rdname re-exports
 #' @inheritParams enrichit::EnrichIt
 #' @export
-#' @importFrom enrichit EnrichIt
 #' @examples
 #' \dontrun{
 #'   # See following links for examples
 #'   # https://pwwang.github.io/enrichit/reference/EnrichIt.html
 #'   # https://pwwang.github.io/enrichit/reference/ParseGMT.html
 #' }
-RunEnrichment <- EnrichIt
+RunEnrichment <- enrichit::EnrichIt
 
 #' @rdname re-exports
 #' @inheritParams enrichit::ParseGMT
 #' @export
-#' @importFrom enrichit ParseGMT
-ParseGMT <- ParseGMT
+ParseGMT <- enrichit::ParseGMT
 
 #' @rdname re-exports
 #' @inheritParams scplotter::EnrichmentPlot
 #' @export
-#' @importFrom scplotter EnrichmentPlot
-VizEnrichment <- EnrichmentPlot
+VizEnrichment <- scplotter::EnrichmentPlot
 
 #' Pre-rank genes based on expression data
 #'
@@ -178,7 +175,6 @@ RunGSEA = function(ranks, genesets, ...) {
 #' @return A ggplot object or a list of ggplot objects
 #' @importFrom rlang sym parse_expr
 #' @importFrom dplyr mutate %>% filter
-#' @importFrom plotthis GSEASummaryPlot GSEAPlot Heatmap
 #' @export
 #' @examples
 #' \donttest{
@@ -228,12 +224,12 @@ VizGSEA <- function(
     gsea_results <- prepare_fgsea_result(gsea_results)
 
     if (plot_type == "summary") {
-        GSEASummaryPlot(
+        plotthis::GSEASummaryPlot(
             gsea_results, gene_ranks = gene_ranks, gene_sets = gene_sets,
             metric = signif_by, cutoff = max(signif_cutoff), ...
         )
     } else if (plot_type == "gsea") {
-        GSEAPlot(gsea_results, gene_ranks = gene_ranks, gene_sets = gene_sets, gs = gs, ...)
+        plotthis::GSEAPlot(gsea_results, gene_ranks = gene_ranks, gene_sets = gene_sets, gs = gs, ...)
     } else if (plot_type == "heatmap") {
         stopifnot("[VizGSEA] 'group_by' is required for heatmap" = !is.null(group_by))
         if (!is.null(signif_by)) {
@@ -293,7 +289,7 @@ VizGSEA <- function(
             cell_type = "tile"
             label <- NULL
         }
-        Heatmap(
+        plotthis::Heatmap(
             gsea_results,
             in_form = "long",
             values_by = values_by,
