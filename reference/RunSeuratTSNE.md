@@ -85,8 +85,8 @@ supplied.
 ``` r
 # \donttest{
 obj <- RunSeuratTSNE(SeuratObject::pbmc_small, list(dims = 10))
-#> WARN    [2026-12-21 21:31:06]   5 of 80 cells have identical coordinates in reduction 'pca' (dims 1:10); running t-SNE on the 75 unique cells and mapping each duplicate onto its representative's coordinates
-#> INFO    [2026-12-21 21:31:06]   reduction=pca, dims=1:10, tsne.method=Rtsne, perplexity=24, reduction.name=tsne
+#> WARN    [2026-12-21 22:21:31]   5 of 80 cells have identical coordinates in reduction 'pca' (dims 1:10); running t-SNE on the 75 unique cells and mapping each duplicate onto its representative's coordinates
+#> INFO    [2026-12-21 22:21:31]   reduction=pca, dims=1:10, tsne.method=Rtsne, perplexity=24, reduction.name=tsne
 #> Warning: Number of cells changing from 80 to 75
 #> Warning: Number of cells changing from 75 to 80
 # }

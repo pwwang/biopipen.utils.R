@@ -74,11 +74,29 @@ RunSeuratDEAnalysis(
   Additional arguments to pass to
   [`Seurat::FindMarkers()`](https://satijalab.org/seurat/reference/FindMarkers.html)
 
+## Preflight
+
+Before a contrast, count the cells left in the subset by `group_by` (for
+example with [`table()`](https://rdrr.io/r/base/table.html) on the
+filtered metadata). Every requested group needs at least 3 cells. Errors
+such as `Cell group 1 has fewer than 3 cells` or
+`'NC' (ident_1) is not found in 'Group' (group_by)` mean the subset has
+too few cells (often one or none) in the group; change the subset or
+skip the contrast. A misspelled label is a different failure.
+
+The `error` argument does not suppress this Seurat error:
+`error = FALSE` still fails. It only converts missing-label checks into
+a warning and an empty result.
+
+Any `features` passed through `...` must exist in the chosen `assay`;
+check the feature names before calling. Failures with `features =` have
+surfaced as `subscript out of bounds` inside `rowSums`.
+
 ## Examples
 
 ``` r
 RunSeuratDEAnalysis(SeuratObject::pbmc_small, "groups", "g1", "g2")
-#> INFO    [2026-12-21 21:30:37] Running DE analysis with group_by = groups, ident_1 = g1, ident_2 = g2, assay = RNA, recorrect_umi = FALSE
+#> INFO    [2026-12-21 22:20:56] Running DE analysis with group_by = groups, ident_1 = g1, ident_2 = g2, assay = RNA, recorrect_umi = FALSE
 #>                    p_val avg_log2FC pct.1 pct.2 p_val_adj          gene groups
 #> NOSIP         0.02870319  1.2224797 0.455 0.194         1         NOSIP  g1:g2
 #> LYAR          0.02920961  0.8205500 0.159 0.389         1          LYAR  g1:g2

@@ -121,8 +121,8 @@ obj <- RunSeuratCellTypeAnnotation(
     args = list(cell_types = list(g1 = "T", g2 = "B")),
     ident = "groups"
 )
-#> INFO    [2026-12-21 21:30:26] Running cell type annotation tool 'direct' ...
-#> INFO    [2026-12-21 21:30:26] Adding annotation as new column: CellType
+#> INFO    [2026-12-21 22:20:47] Running cell type annotation tool 'direct' ...
+#> INFO    [2026-12-21 22:20:47] Adding annotation as new column: CellType
 table(obj$CellType)
 #> 
 #>  T  B 

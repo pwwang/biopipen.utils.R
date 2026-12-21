@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">biopipen.utils</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -61,6 +61,15 @@
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>The Seurat object with doublet detection results in <code>@misc$scDblFinder</code></p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>This function passes <code>GetAssayData(object, layer = "counts")</code> as <code>sce</code> to
+<code><a href="https://plger.github.io/scDblFinder/reference/scDblFinder.html" class="external-link">scDblFinder::scDblFinder()</a></code>: it is a counts matrix, not a
+<code>SingleCellExperiment</code>. Therefore <code>samples</code> and <code>clusters</code> in <code>...</code> must be
+per-cell label vectors (for example <code>object$Sample</code>). A single metadata
+column name such as <code>"Sample"</code> is only accepted for an SCE and fails here
+with <code>Passing a column name to the samples or clusters argument only works if sce is a SingleCellExperiment. Please pass the vector of labels.</code> Smart-Cyto's stage wrapper resolves a metadata column name to its per-cell vector before calling this function.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

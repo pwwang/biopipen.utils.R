@@ -100,8 +100,8 @@ rec <- RunCellTypeAnnotation(
     args = list(cell_types = list(g1 = "T", g2 = "B", g3 = "Mono")),
     ident = "groups"
 )
-#> INFO    [2026-12-21 21:30:16] Running cell type annotation tool 'direct' ...
-#> WARN    [2026-12-21 21:30:16] The following clusters do not exist: g3
+#> INFO    [2026-12-21 22:20:33] Running cell type annotation tool 'direct' ...
+#> WARN    [2026-12-21 22:20:33] The following clusters do not exist: g3
 rec$type
 #> [1] "cluster"
 rec$mapping

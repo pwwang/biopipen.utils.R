@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">biopipen.utils</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -62,7 +62,9 @@
 
 <dt id="arg-ident">ident<a class="anchor" aria-label="anchor" href="#arg-ident"></a></dt>
 <dd><p>Cluster identity to use for homotypic doublet proportion estimation.
-If NULL or not exists, will run clustering first to get cluster identities.</p></dd>
+If NULL or not exists, will run clustering first to get cluster identities.
+It must name an existing cell-level cluster column (for example
+<code>seurat_clusters</code>), not a sample column such as <code>Sample</code>.</p></dd>
 
 
 <dt id="arg-ncores">ncores<a class="anchor" aria-label="anchor" href="#arg-ncores"></a></dt>
@@ -93,6 +95,14 @@ column name is treated as NULL with a warning.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>The Seurat object with doublet detection results in <code>@misc$doubletFinder</code></p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>Requires a PCA reduction in <code>object</code>: both the optional
+<code>FindNeighbors()</code>/<code>FindClusters()</code> pass and the DoubletFinder steps use
+dimensions <code>1:PCs</code>. Without PCA the call fails with
+<code>DoubletFinder requires a PCA reduction ...</code> or
+<code>'pca' not found in this Seurat object</code>.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -79,7 +79,7 @@ The Seurat object with clustering results
 ``` r
 # \donttest{
 obj <- RunSeuratClustering(SeuratObject::pbmc_small)
-#> INFO    [2026-12-21 21:30:27] Running RunPCA (npcs=50, dims=1:30) ...
+#> INFO    [2026-12-21 22:20:47] Running RunPCA (npcs=50, dims=1:30) ...
 #> Warning: You're computing too large a percentage of total singular values, use a standard svd instead.
 #> Warning: Requested number is larger than the number of available items (20). Setting to 20.
 #> Warning: Requested number is larger than the number of available items (20). Setting to 20.
@@ -93,19 +93,19 @@ obj <- RunSeuratClustering(SeuratObject::pbmc_small)
 #> Positive:  HLA-DPB1, HLA-DQA1, S100A8, S100A9, CD1C, RP11-290F20.3, PARVB, IGLL5, MYL9, SDPR 
 #> Negative:  GNLY, AKR1C3, VDAC3, PGRMC1, TUBB1, PF4, TREML1, RUFY1, CA2, PPBP 
 #> PC_ 3 
-#> Positive:  HLA-DQA1, CD1C, IGLL5, HLA-DPB1, RUFY1, PF4, VDAC3, SDPR, TREML1, CA2 
-#> Negative:  S100A9, S100A8, RP11-290F20.3, AKR1C3, PARVB, GNLY, PPBP, PGRMC1, MYL9, TUBB1 
+#> Positive:  S100A9, S100A8, RP11-290F20.3, AKR1C3, PARVB, GNLY, PPBP, PGRMC1, MYL9, TUBB1 
+#> Negative:  HLA-DQA1, CD1C, IGLL5, HLA-DPB1, RUFY1, PF4, VDAC3, SDPR, TREML1, CA2 
 #> PC_ 4 
-#> Positive:  CD1C, AKR1C3, S100A8, GNLY, HLA-DPB1, HLA-DQA1, S100A9, PGRMC1, RUFY1, SDPR 
-#> Negative:  IGLL5, RP11-290F20.3, VDAC3, PPBP, TUBB1, TREML1, PF4, CA2, PARVB, MYL9 
+#> Positive:  IGLL5, RP11-290F20.3, VDAC3, PPBP, TUBB1, TREML1, PF4, CA2, PARVB, MYL9 
+#> Negative:  CD1C, AKR1C3, S100A8, GNLY, HLA-DPB1, HLA-DQA1, S100A9, PGRMC1, RUFY1, SDPR 
 #> PC_ 5 
-#> Positive:  MYL9, PARVB, IGLL5, TREML1, AKR1C3, PGRMC1, HLA-DPB1, S100A9, TUBB1, PF4 
-#> Negative:  VDAC3, RP11-290F20.3, RUFY1, CD1C, HLA-DQA1, CA2, S100A8, PPBP, GNLY, SDPR 
-#> INFO    [2026-12-21 21:30:28] Running FindNeighbors (reduction=pca) ...
+#> Positive:  VDAC3, RP11-290F20.3, RUFY1, CD1C, HLA-DQA1, CA2, S100A8, PPBP, GNLY, SDPR 
+#> Negative:  MYL9, PARVB, IGLL5, TREML1, AKR1C3, PGRMC1, HLA-DPB1, S100A9, TUBB1, PF4 
+#> INFO    [2026-12-21 22:20:48] Running FindNeighbors (reduction=pca) ...
 #> Computing nearest neighbor graph
 #> Computing SNN
-#> INFO    [2026-12-21 21:30:29] Running FindClusters ...
-#> INFO    [2026-12-21 21:30:29]   applying resolution: 0.8
+#> INFO    [2026-12-21 22:20:49] Running FindClusters ...
+#> INFO    [2026-12-21 22:20:49]   applying resolution: 0.8
 #> Modularity Optimizer version 1.3.0 by Ludo Waltman and Nees Jan van Eck
 #> 
 #> Number of nodes: 80
@@ -115,14 +115,14 @@ obj <- RunSeuratClustering(SeuratObject::pbmc_small)
 #> Maximum modularity in 10 random starts: 0.4014
 #> Number of communities: 2
 #> Elapsed time: 0 seconds
-#> INFO    [2026-12-21 21:30:30]   Found clusters (with resolution 0.8):
-#> INFO    [2026-12-21 21:30:30]    | c1(44), c2(36)
-#> INFO    [2026-12-21 21:30:31] Running RunUMAP ...
-#> INFO    [2026-12-21 21:30:31]   reduction=pca, dims=1:19, umap.method=uwot, n.neighbors=30
-#> 21:30:31 UMAP embedding parameters a = 0.9922 b = 1.112
-#> 21:30:31 Read 80 rows and found 19 numeric columns
-#> 21:30:31 Using Annoy for neighbor search, n_neighbors = 30
-#> 21:30:31 Building Annoy index with metric = cosine, n_trees = 50
+#> INFO    [2026-12-21 22:20:51]   Found clusters (with resolution 0.8):
+#> INFO    [2026-12-21 22:20:51]    | c1(44), c2(36)
+#> INFO    [2026-12-21 22:20:51] Running RunUMAP ...
+#> INFO    [2026-12-21 22:20:51]   reduction=pca, dims=1:19, umap.method=uwot, n.neighbors=30
+#> 22:20:51 UMAP embedding parameters a = 0.9922 b = 1.112
+#> 22:20:51 Read 80 rows and found 19 numeric columns
+#> 22:20:51 Using Annoy for neighbor search, n_neighbors = 30
+#> 22:20:51 Building Annoy index with metric = cosine, n_trees = 50
 #> 0%   10   20   30   40   50   60   70   80   90   100%
 #> [----|----|----|----|----|----|----|----|----|----|
 #> *
@@ -176,16 +176,16 @@ obj <- RunSeuratClustering(SeuratObject::pbmc_small)
 #> *
 #> *
 #> |
-#> 21:30:31 Writing NN index file to temp file /tmp/RtmpSeD11N/file2c746e56ed6c
-#> 21:30:31 Searching Annoy index using 1 thread, search_k = 3000
-#> 21:30:31 Annoy recall = 100%
-#> 21:30:32 Commencing smooth kNN distance calibration using 1 thread
+#> 22:20:51 Writing NN index file to temp file /tmp/RtmpX9TzbT/file2a4e26ac5ef3
+#> 22:20:51 Searching Annoy index using 1 thread, search_k = 3000
+#> 22:20:51 Annoy recall = 100%
+#> 22:20:52 Commencing smooth kNN distance calibration using 1 thread
 #>  with target n_neighbors = 30
-#> 21:30:32 7 smooth knn distance failures
-#> 21:30:34 Initializing from normalized Laplacian + noise (using RSpectra)
-#> 21:30:34 Commencing optimization for 500 epochs, with 2664 positive edges
-#> 21:30:34 Using rng type: pcg
-#> 21:30:35 Optimization finished
+#> 22:20:52 7 smooth knn distance failures
+#> 22:20:54 Initializing from normalized Laplacian + noise (using RSpectra)
+#> 22:20:54 Commencing optimization for 500 epochs, with 2664 positive edges
+#> 22:20:54 Using rng type: pcg
+#> 22:20:55 Optimization finished
 GetIdentityColumn(obj)
 #> Warning: [GetIdentityColumn] Using 'seurat_clusters' as the identity column, other candidates: seurat_clusters.0.8
 #> [1] "seurat_clusters"
