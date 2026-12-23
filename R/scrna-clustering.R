@@ -1079,6 +1079,9 @@ RunSeuratTSNE <- function(
 #' @param RunTSNEArgs Arguments to pass to [RunSeuratTSNE()]. If `NULL` (default),
 #' t-SNE is skipped; if a list, runs t-SNE after UMAP using [RunSeuratTSNE()].
 #' @param FindNeighborsArgs Arguments to pass to [Seurat::FindNeighbors()]
+#' `dims` is shared between `FindNeighbors` and `RunUMAP` by default
+#' (same default `1:min(30, ceiling(ncells/3), ncol(reduction))`);
+#' if both are set and differ a warning is logged.
 #' @param FindClustersArgs Arguments to pass to [Seurat::FindClusters()]
 #' @param log Logger
 #' @param cache Directory to cache the results. Set to `FALSE` to disable caching
@@ -1138,6 +1141,39 @@ RunSeuratClustering <- function(
         caching$save(object)
     }
 
+    FindNeighborsArgs$reduction <- FindNeighborsArgs[['reduction']] %||%
+        object@misc$integrated_new_reduction %||%
+        "pca"
+    fn_dims <- if (!is.null(FindNeighborsArgs$dims)) {
+        .expand_number(FindNeighborsArgs$dims)
+    } else {
+        NULL
+    }
+    umap_dims <- if (
+        is.null(RunUMAPArgs$features) && !is.null(RunUMAPArgs$dims)
+    ) {
+        .expand_number(RunUMAPArgs$dims)
+    } else {
+        NULL
+    }
+    if (
+        !is.null(fn_dims) &&
+            !is.null(umap_dims) &&
+            !identical(as.numeric(fn_dims), as.numeric(umap_dims))
+    ) {
+        log$warn(
+            "  FindNeighbors dims (1:{max(fn_dims)}) differ from RunUMAP dims (1:{max(umap_dims)}): clusters and UMAP will be computed in different subspaces"
+        )
+    }
+    dims <- fn_dims %||%
+        umap_dims %||%
+        1:min(
+            30,
+            ceiling(ncells / 3),
+            ncol(object@reductions[[FindNeighborsArgs$reduction]])
+        )
+    FindNeighborsArgs$dims <- dims
+
     caching <- Cache$new(
         list(object, FindNeighborsArgs),
         prefix = "biopipen.utils.RunSeuratClustering.FindNeighbors",
@@ -1147,20 +1183,10 @@ RunSeuratClustering <- function(
         log$info("FindNeighbors results loaded from cache")
         object <- caching$restore()
     } else {
-        FindNeighborsArgs$reduction <- FindNeighborsArgs[['reduction']] %||%
-            object@misc$integrated_new_reduction %||%
-            "pca"
         FindNeighborsArgs$object <- object
-        if (!is.null(FindNeighborsArgs$dims)) {
-            FindNeighborsArgs$dims <- .expand_number(FindNeighborsArgs$dims)
-            log$info(
-                "Running FindNeighbors (reduction={FindNeighborsArgs$reduction}, dims=1:{max(FindNeighborsArgs$dims)}) ..."
-            )
-        } else {
-            log$info(
-                "Running FindNeighbors (reduction={FindNeighborsArgs$reduction}) ..."
-            )
-        }
+        log$info(
+            "Running FindNeighbors (reduction={FindNeighborsArgs$reduction}, dims=1:{max(FindNeighborsArgs$dims)}) ..."
+        )
         log$debug("  Arguments: {format_args(FindNeighborsArgs)}")
         object <- do_call(FindNeighbors, FindNeighborsArgs)
         FindNeighborsArgs$object <- NULL
@@ -1239,6 +1265,10 @@ RunSeuratClustering <- function(
         caching$save(object)
     }
 
+    if (is.null(RunUMAPArgs$dims) && is.null(RunUMAPArgs$features)) {
+        RunUMAPArgs$dims <- dims
+    }
+
     caching <- Cache$new(
         list(object, RunUMAPArgs),
         prefix = "biopipen.utils.RunSeuratClustering.RunSeuratUMAP",
@@ -1310,6 +1340,9 @@ RunSeuratClustering <- function(
 #' @param RunTSNEArgs Arguments to pass to [RunSeuratTSNE()]. If `NULL` (default),
 #' t-SNE is skipped; if a list, runs t-SNE after UMAP using [RunSeuratTSNE()].
 #' @param FindNeighborsArgs Arguments to pass to [Seurat::FindNeighbors()]
+#' `dims` is shared between `FindNeighbors` and `RunUMAP` by default
+#' (same default `1:min(30, ceiling(ncells/3), ncol(reduction))`);
+#' if both are set and differ a warning is logged.
 #' @param FindClustersArgs Arguments to pass to [Seurat::FindClusters()]
 #' @param log Logger
 #' @param cache Directory to cache the results. Set to `FALSE` to disable caching
@@ -1416,16 +1449,41 @@ RunSeuratSubClustering <- function(
     FindNeighborsArgs$reduction <- FindNeighborsArgs[['reduction']] %||%
         subobj@misc$integrated_new_reduction %||%
         "pca"
-    if (!is.null(FindNeighborsArgs$dims)) {
-        FindNeighborsArgs$dims <- .expand_number(FindNeighborsArgs$dims)
-        log$info(
-            "- Running FindNeighbors (reduction={FindNeighborsArgs$reduction}, dims=1:{max(FindNeighborsArgs$dims)}) ..."
-        )
+    umap_reduction <- RunUMAPArgs[['reduction']] %||%
+        object@misc$integrated_new_reduction %||%
+        "pca"
+    fn_dims <- if (!is.null(FindNeighborsArgs$dims)) {
+        .expand_number(FindNeighborsArgs$dims)
     } else {
-        log$info(
-            "- Running FindNeighbors (reduction={FindNeighborsArgs$reduction}) ..."
+        NULL
+    }
+    umap_dims <- if (
+        is.null(RunUMAPArgs$features) && !is.null(RunUMAPArgs$dims)
+    ) {
+        .expand_number(RunUMAPArgs$dims)
+    } else {
+        NULL
+    }
+    if (
+        !is.null(fn_dims) &&
+            !is.null(umap_dims) &&
+            !identical(as.numeric(fn_dims), as.numeric(umap_dims))
+    ) {
+        log$warn(
+            "  FindNeighbors dims (1:{max(fn_dims)}) differ from RunUMAP dims (1:{max(umap_dims)}): clusters and UMAP will be computed in different subspaces"
         )
     }
+    dims <- fn_dims %||%
+        umap_dims %||%
+        1:min(
+            30,
+            ceiling(ncol(subobj) / 3),
+            ncol(subobj@reductions[[umap_reduction]])
+        )
+    FindNeighborsArgs$dims <- dims
+    log$info(
+        "- Running FindNeighbors (reduction={FindNeighborsArgs$reduction}, dims=1:{max(FindNeighborsArgs$dims)}) ..."
+    )
     log$debug("  Arguments: {format_args(FindNeighborsArgs)}")
     subobj <- do_call(FindNeighbors, FindNeighborsArgs)
     FindNeighborsArgs$object <- NULL
@@ -1476,6 +1534,10 @@ RunSeuratSubClustering <- function(
         log$info(
             "   | {paste(ident_table[i:min(i + 4, length(ident_table))], collapse = ', ')}"
         )
+    }
+
+    if (is.null(RunUMAPArgs$dims) && is.null(RunUMAPArgs$features)) {
+        RunUMAPArgs$dims <- dims
     }
 
     RunUMAPArgs$reduction.key <- RunUMAPArgs$reduction.key %||%

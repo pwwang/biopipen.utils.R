@@ -1,5 +1,11 @@
 # biopipen.utils (development)
 
+- fix(scrna): `RunSeuratClustering()` and `RunSeuratSubClustering()` now resolve a single `dims`
+  that is shared by `FindNeighbors` and `RunUMAP` (default `1:min(30, ceiling(ncells/3), ncol(reduction))`).
+  Previously `FindNeighbors` silently used Seurat's default `1:10` while `RunUMAP` used `1:30`, so the
+  clusters and the UMAP were computed in different subspaces. A warning is logged when both are set
+  to different ranges.
+
 ## 0.5.5
 
 - ci: fix red build - pin RcppEigen for celda, refresh re-exports.Rd (#6)

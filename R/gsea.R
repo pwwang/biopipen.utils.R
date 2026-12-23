@@ -19,6 +19,14 @@ RunEnrichment <- enrichit::EnrichIt
 #' @export
 ParseGMT <- enrichit::ParseGMT
 
+# `R CMD check`'s "dependencies in R code" scan counts `enrichit::` uses in
+# function bodies only; the top-level re-exports above do not register. This
+# internal hook keeps `enrichit` counted as used without importing its namespace
+# at load time.
+enrichit_reexports <- function() {
+    list(enrichit::EnrichIt, enrichit::ParseGMT)
+}
+
 #' @rdname re-exports
 #' @inheritParams scplotter::EnrichmentPlot
 #' @export
