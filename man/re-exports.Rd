@@ -51,14 +51,29 @@ VizEnrichment(
 )
 }
 \arguments{
-\item{userlist}{Vector of user-provided genes}
+\item{userlist}{Character vector of gene identifiers to test. Use the same
+identifier system as in \code{dbs} (for example, the packaged human GO/KEGG gene
+sets use human upper-case gene symbols). It must be non-empty to produce
+results. An empty vector, or one whose identifiers do not match any gene-set
+identifier, does not error: it warns (\verb{[EnrichIt] User list is empty.} or
+\verb{[EnrichIt] User list contains no genes that are in the gene sets.}) and
+returns an empty result. See the Value and Matching sections.}
 
-\item{dbs}{List of gene sets or paths to GMT files
-It can be a vector of database names. You can set the names of the vector, which
-will be used as the database names.
-Otherwise a list is expected, where each element is a database (e.g. parsed from a gmt file).
-If a database is given directly (without a name), the expression of this argument will
-be used as the database name.}
+\item{dbs}{Gene sets or database names/GMT paths. Accepted forms:
+\itemize{
+\item A named list of databases, where each database is a named list of
+term-to-genes character vectors, e.g.
+\code{list(DB1 = list(TermA = c("G1", "G2"), TermB = c("G2", "G3")))}.
+\item A list whose elements are all character vectors, such as one named
+collection \code{list(YAP_CCN_panel = c("YAP1", "YAP2", "YAP3"))}. Such a
+list is wrapped automatically as one database, with one term per vector;
+the terms keep the vector names and the database name is derived from the
+expression passed as \code{dbs}.
+\item A character vector of database names accepted by \code{FetchGMT()} (built-in
+or Enrichr library names), URLs, or local GMT paths. Named elements use
+their names as database names; for unnamed elements the names are derived
+from \code{basename()} with a trailing \code{.gz} and the file extension removed.
+}}
 
 \item{method}{Method for computing p-value, either "fisher" or "hypergeometric"
 When \code{style} is "enrichr", the method defaults to "fisher".

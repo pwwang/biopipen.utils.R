@@ -36,7 +36,12 @@ contain columns \code{"gene"} (or gene symbols as rownames),
 \code{"p_val"}, and \code{"avg_log2FC"}. For percentage-based plots
 (\code{volcano_pct}, \code{jitter_pct}, \code{heatmap_pct},
 \code{dot_pct}), columns \code{"pct.1"} and \code{"pct.2"} are also
-required.}
+required. When reading DE results from a CSV, the table has a
+\code{"gene"} column and duplicated \code{"p_val"} values. Read it
+with \code{read.csv(file, check.names = FALSE)} and do not set
+\code{row.names = 1}: \code{markers} needs unique gene identifiers,
+either in the \code{"gene"} column or as unique row names, and
+duplicate row names are an error.}
 
 \item{object}{A Seurat object. Required for expression-based plot types:
 \code{"heatmap"}, \code{"violin"}, \code{"box"}, \code{"bar"},
@@ -95,8 +100,9 @@ is numeric. For jitter plots, it is also passed to
 \code{\link[plotthis:JitterPlot]{plotthis::JitterPlot()}}. Default:
 \code{"desc(abs(avg_log2FC))"}.}
 
-\item{select}{How to select markers for display or labeling. See
-\strong{Marker selection and filtering} section for full details.
+\item{select}{How to select markers for display or labeling. Must be a
+numeric value or an atomic character vector (a list is not accepted).
+See \strong{Marker selection and filtering} section for full details.
 \itemize{
 \item Numeric: Top N markers per \code{each} group, or overall when
 \code{each} is \code{NULL} (default: \code{5} for volcano/jitter
@@ -153,12 +159,16 @@ values in heatmap cells. When combined with \code{cutoff}, both values
 and significance marks are shown. Default: \code{FALSE}.}
     \item{\code{sig_mark}}{Character. The symbol or compound mark used to annotate
 statistically significant cells in \code{heatmap_log2fc} and
-\code{heatmap_pct} plots. Must be a valid ComplexHeatmap mark: single
-characters (\code{"-"}, \code{"|"}, \code{"+"}, \code{"/"},
-\code{"\\\\"}, \code{"x"}, \code{"o"}) or compound marks
-(\code{"[*]"}, \code{"<*>"}, \code{"(*)"}, \code{"{*}"}). Note that
-\code{"*"} conflicts with \code{show_labels = TRUE} because both use
-the label layer — use a compound mark instead. Default: \code{"*"}.}
+\code{heatmap_pct} plots. Must be a valid mark for
+\code{\link[plotthis:Heatmap]{plotthis::Heatmap()}}. Valid single
+characters are \code{"-"}, \code{"|"}, \code{"+"}, \code{"/"},
+\code{"\\\\"}, \code{"x"}, and \code{"o"}. Compound marks wrap one of
+those inner marks in \code{"[]"}, \code{"()"}, \code{"<>"}, or
+\code{"{}"}; for example \code{"{}"} or \code{"[x]"}. Do not use
+\code{"*"} as a mark: the Heatmap mark parser rejects it and the label
+layer uses it already; with \code{cutoff} and
+\code{show_labels = TRUE} the call fails validation. Default:
+\code{"*"} (drawn by the label layer when \code{show_labels = FALSE}).}
     \item{\code{flatten_markers}}{Logical. Only for the expression \code{heatmap} and
 \code{dot} plot types. When \code{each} is used to select markers per
 group, the markers are by default provided to
