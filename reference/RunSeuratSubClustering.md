@@ -76,6 +76,9 @@ RunSeuratSubClustering(
 
   Arguments to pass to
   [`Seurat::FindNeighbors()`](https://satijalab.org/seurat/reference/FindNeighbors.html)
+  `dims` is shared between `FindNeighbors` and `RunUMAP` by default
+  (same default `1:min(30, ceiling(ncells/3), ncol(reduction))`); if
+  both are set and differ a warning is logged.
 
 - FindClustersArgs:
 
@@ -105,24 +108,24 @@ obj <- suppressMessages(Seurat::RunUMAP(obj, dims = 1:10))
 obj <- suppressWarnings(suppressMessages(RunSeuratSubClustering(
    obj, subset = "groups == 'g1'", name = "g1subcluster"
 )))
-#> INFO    [2026-12-21 22:21:20] Subsetting seurat object (groups == 'g1') ...
-#> INFO    [2026-12-21 22:21:20] - Running RunPCA (reduction.key=G1SUBCLUSTERPC_, dims=1:30, npcs=43) ...
-#> INFO    [2026-12-21 22:21:21] - Running FindNeighbors (reduction=pca) ...
-#> INFO    [2026-12-21 22:21:23] - Running FindClusters ...
-#> INFO    [2026-12-21 22:21:23]   applying resolution: 0.8
+#> INFO    [2026-12-23 20:29:46] Subsetting seurat object (groups == 'g1') ...
+#> INFO    [2026-12-23 20:29:46] - Running RunPCA (reduction.key=G1SUBCLUSTERPC_, dims=1:30, npcs=43) ...
+#> INFO    [2026-12-23 20:29:48] - Running FindNeighbors (reduction=pca, dims=1:15) ...
+#> INFO    [2026-12-23 20:29:49] - Running FindClusters ...
+#> INFO    [2026-12-23 20:29:49]   applying resolution: 0.8
 #> Modularity Optimizer version 1.3.0 by Ludo Waltman and Nees Jan van Eck
 #> 
 #> Number of nodes: 44
 #> Number of edges: 946
 #> 
 #> Running Louvain algorithm...
-#> Maximum modularity in 10 random starts: 0.2121
+#> Maximum modularity in 10 random starts: 0.2112
 #> Number of communities: 2
 #> Elapsed time: 0 seconds
-#> INFO    [2026-12-21 22:21:24]   Found subclusters (with resolution 0.8):
-#> INFO    [2026-12-21 22:21:24]    | s1(25), s2(19)
-#> INFO    [2026-12-21 22:21:24] - Running RunUMAP ...
-#> INFO    [2026-12-21 22:21:24]   reduction=pca, dims=1:15, umap.method=uwot, n.neighbors=30
+#> INFO    [2026-12-23 20:29:50]   Found subclusters (with resolution 0.8):
+#> INFO    [2026-12-23 20:29:50]    | s1(24), s2(20)
+#> INFO    [2026-12-23 20:29:50] - Running RunUMAP ...
+#> INFO    [2026-12-23 20:29:50]   reduction=pca, dims=1:15, umap.method=uwot, n.neighbors=30
 
 scplotter::CellDimPlot(
     obj, reduction = "umap", group_by = "groups",

@@ -63,7 +63,7 @@ object <- AddSeuratCommand(
 )
 object@commands$RunSeuratDEAnalysis
 #> Command: RunSeuratDEAnalysis(object, group_by = 'groups', ident_1 = 'g1', ident_2 = 'g2')
-#> Time: 2026-12-21 22:20:13.43083
+#> Time: 2026-12-23 20:28:30.317579
 #> group_by : groups 
 #> ident_1 : g1 
 #> ident_2 : g2 

@@ -94,7 +94,7 @@ obj <- RunSeuratDoubletDetection(
     tool = "scDblFinder",
     scDblFinderArgs = list(samples = obj$groups)
 )
-#> INFO    [2026-12-21 22:20:56] Running doublet detection using scDblFinder ...
+#> INFO    [2026-12-23 20:29:21] Running doublet detection using scDblFinder ...
 #> Assuming the input to be a matrix of counts or expected counts.
 #> Warning: Some cells in `sce` have an extremely low read counts; note that these could trigger errors and might best be filtered out
 #> 
@@ -111,7 +111,7 @@ obj <- RunSeuratDoubletDetection(
   |                                                                            
   |======================================================================| 100%
 #> 
-#> INFO    [2026-12-21 22:21:05] Filtering out doublets ...
+#> INFO    [2026-12-23 20:29:31] Filtering out doublets ...
 # DoubletFinder requires an existing PCA reduction and a cluster identity
 # (run only if DoubletFinder is installed; it is a Suggests/Remotes package)
 if (requireNamespace("DoubletFinder", quietly = TRUE)) {

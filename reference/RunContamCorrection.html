@@ -127,19 +127,19 @@ daemon finished. Inspect the object and sidecar before retrying.</p></li>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
 <span class="r-in"><span><span class="va">obj</span> <span class="op">&lt;-</span> <span class="fu">SeuratObject</span><span class="fu">::</span><span class="va"><a href="https://satijalab.github.io/seurat-object/reference/pbmc_small.html" class="external-link">pbmc_small</a></span></span></span>
 <span class="r-in"><span><span class="va">obj</span> <span class="op">&lt;-</span> <span class="fu">RunContamCorrection</span><span class="op">(</span><span class="va">obj</span>, method <span class="op">=</span> <span class="st">"decontx"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> INFO    [2026-12-21 22:20:33] Performing contaminant RNA correction with method 'decontx' on 'SeuratProject' ...</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> INFO    [2026-12-23 20:28:56] Performing contaminant RNA correction with method 'decontx' on 'SeuratProject' ...</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> --------------------------------------------------</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Starting DecontX</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> --------------------------------------------------</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Mon Dec 21 22:20:33 2026 .. Analyzing all cells</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Mon Dec 21 22:20:33 2026 .... Generating UMAP and estimating cell types</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Mon Dec 21 22:20:37 2026 .... Estimating contamination</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Mon Dec 21 22:20:37 2026 ...... Completed iteration: 10 | converge: 0.005426</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Mon Dec 21 22:20:37 2026 ...... Completed iteration: 20 | converge: 0.001366</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Mon Dec 21 22:20:37 2026 ...... Completed iteration: 24 | converge: 0.0009348</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Mon Dec 21 22:20:37 2026 .. Calculating final decontaminated matrix</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Wed Dec 23 20:28:56 2026 .. Analyzing all cells</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Wed Dec 23 20:28:56 2026 .... Generating UMAP and estimating cell types</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Wed Dec 23 20:29:00 2026 .... Estimating contamination</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Wed Dec 23 20:29:00 2026 ...... Completed iteration: 10 | converge: 0.005426</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Wed Dec 23 20:29:00 2026 ...... Completed iteration: 20 | converge: 0.001366</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Wed Dec 23 20:29:00 2026 ...... Completed iteration: 24 | converge: 0.0009348</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Wed Dec 23 20:29:00 2026 .. Calculating final decontaminated matrix</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> --------------------------------------------------</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Completed DecontX. Total time: 3.81811 secs</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Completed DecontX. Total time: 4.606348 secs</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> --------------------------------------------------</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Renaming default assay from RNA to Contaminated</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span class="warning">Warning: </span>Key ‘rna_’ taken, using ‘contaminated_’ instead</span>

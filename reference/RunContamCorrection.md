@@ -98,19 +98,19 @@ run a second decontX and exhaust memory.
 # \donttest{
 obj <- SeuratObject::pbmc_small
 obj <- RunContamCorrection(obj, method = "decontx")
-#> INFO    [2026-12-21 22:20:33] Performing contaminant RNA correction with method 'decontx' on 'SeuratProject' ...
+#> INFO    [2026-12-23 20:28:56] Performing contaminant RNA correction with method 'decontx' on 'SeuratProject' ...
 #> --------------------------------------------------
 #> Starting DecontX
 #> --------------------------------------------------
-#> Mon Dec 21 22:20:33 2026 .. Analyzing all cells
-#> Mon Dec 21 22:20:33 2026 .... Generating UMAP and estimating cell types
-#> Mon Dec 21 22:20:37 2026 .... Estimating contamination
-#> Mon Dec 21 22:20:37 2026 ...... Completed iteration: 10 | converge: 0.005426
-#> Mon Dec 21 22:20:37 2026 ...... Completed iteration: 20 | converge: 0.001366
-#> Mon Dec 21 22:20:37 2026 ...... Completed iteration: 24 | converge: 0.0009348
-#> Mon Dec 21 22:20:37 2026 .. Calculating final decontaminated matrix
+#> Wed Dec 23 20:28:56 2026 .. Analyzing all cells
+#> Wed Dec 23 20:28:56 2026 .... Generating UMAP and estimating cell types
+#> Wed Dec 23 20:29:00 2026 .... Estimating contamination
+#> Wed Dec 23 20:29:00 2026 ...... Completed iteration: 10 | converge: 0.005426
+#> Wed Dec 23 20:29:00 2026 ...... Completed iteration: 20 | converge: 0.001366
+#> Wed Dec 23 20:29:00 2026 ...... Completed iteration: 24 | converge: 0.0009348
+#> Wed Dec 23 20:29:00 2026 .. Calculating final decontaminated matrix
 #> --------------------------------------------------
-#> Completed DecontX. Total time: 3.81811 secs
+#> Completed DecontX. Total time: 4.606348 secs
 #> --------------------------------------------------
 #> Renaming default assay from RNA to Contaminated
 #> Warning: Key ‘rna_’ taken, using ‘contaminated_’ instead
