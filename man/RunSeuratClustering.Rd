@@ -34,7 +34,10 @@ based on the \code{order} field.
 \item{RunTSNEArgs}{Arguments to pass to \code{\link[=RunSeuratTSNE]{RunSeuratTSNE()}}. If \code{NULL} (default),
 t-SNE is skipped; if a list, runs t-SNE after UMAP using \code{\link[=RunSeuratTSNE]{RunSeuratTSNE()}}.}
 
-\item{FindNeighborsArgs}{Arguments to pass to \code{\link[Seurat:FindNeighbors]{Seurat::FindNeighbors()}}}
+\item{FindNeighborsArgs}{Arguments to pass to \code{\link[Seurat:FindNeighbors]{Seurat::FindNeighbors()}}
+\code{dims} is shared between \code{FindNeighbors} and \code{RunUMAP} by default
+(same default \code{1:min(30, ceiling(ncells/3), ncol(reduction))});
+if both are set and differ a warning is logged.}
 
 \item{FindClustersArgs}{Arguments to pass to \code{\link[Seurat:FindClusters]{Seurat::FindClusters()}}}
 
