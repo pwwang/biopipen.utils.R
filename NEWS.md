@@ -1,10 +1,11 @@
-# biopipen.utils (development)
+## 0.5.6
 
 - fix(scrna): `RunSeuratClustering()` and `RunSeuratSubClustering()` now resolve a single `dims`
   that is shared by `FindNeighbors` and `RunUMAP` (default `1:min(30, ceiling(ncells/3), ncol(reduction))`).
   Previously `FindNeighbors` silently used Seurat's default `1:10` while `RunUMAP` used `1:30`, so the
   clusters and the UMAP were computed in different subspaces. A warning is logged when both are set
   to different ranges.
+- docs: sync inherited Rd for VizDEGs and RunEnrichment
 
 ## 0.5.5
 
